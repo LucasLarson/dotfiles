@@ -2741,7 +2741,17 @@ find_files_with_no_extension() {
     -path '*/node_modules' -prune -o \
     ! -name '*.*' \
     ! -type d \
-    -print 2>/dev/null
+    -print 2>/dev/null |
+    awk -- 'BEGIN {
+  found = 0
+}
+NF {
+  print $0
+  found = 1
+}
+END {
+  exit ! found
+}'
 }
 alias fnx='find_files_with_no_extension'
 
