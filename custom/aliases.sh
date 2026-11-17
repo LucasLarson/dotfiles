@@ -3507,6 +3507,8 @@ find_xargs() {
 
 find_yaml_files() {
   find -- . \
+    -path '*/.git' -prune -o \
+    -path '*/node_modules' -prune -o \
     '(' \
     -name '*.yml' -o \
     -name '*.CFF' -o \
