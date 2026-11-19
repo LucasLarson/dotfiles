@@ -4193,8 +4193,7 @@ gf() {
     --multiple \
     --progress \
     --prune \
-    --verbose \
-    "${@}"
+    --verbose
 }
 gfgs() {
   git fetch \
@@ -4203,8 +4202,7 @@ gfgs() {
     --multiple \
     --progress \
     --prune \
-    --verbose \
-    "${@}" &&
+    --verbose &&
     git -c color.status=always -c core.quotePath=false status --untracked-files=no |
     sed -e '$ d'
 }
