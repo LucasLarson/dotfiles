@@ -6534,13 +6534,13 @@ pdf_images() {
 }
 
 perltidy_r() {
-  set \
-    -o verbose \
-    -o xtrace
   command -v -- find_perl_files >/dev/null 2>&1 &&
     command -v -- perltidy >/dev/null 2>&1 ||
     # EX_UNAVAILABLE
     return 69
+  set \
+    -o verbose \
+    -o xtrace
   find_perl_files | while IFS='' read -r -- file; do
     git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
       ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
