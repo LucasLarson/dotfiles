@@ -6661,37 +6661,10 @@ posix_utilities_list() {
 posix_variables_list() {
   # 77 “frequently exported” variables in “wide[] use[]”
   # https://gitlab.opengroup.org/the-austin-group/sus_html/blob/2af5dfdd37/html/basedefs/V1_chap08.html#L98-389
-  # ARFLAGS CC CDPATH CFLAGS CHARSET COLUMNS DATEMSK DEAD EDITOR ENV EXINIT \
-  # FC FCEDIT FFLAGS GET GFLAGS HISTFILE HISTORY HISTSIZE HOME IFS LANG \
-  # LC_ALL LC_COLLATE LC_CTYPE LC_MESSAGES LC_MONETARY LC_NUMERIC LC_TIME \
-  # LDFLAGS LEX LFLAGS LINENO LINES LISTER LOGNAME LPDEST MAIL MAILCHECK \
-  # MAILER MAILPATH MAILRC MAKEFLAGS MAKESHELL MANPATH MBOX MORE MSGVERB \
-  # NLSPATH NPROC OLDPWD OPTARG OPTERR OPTIND PAGER PATH PPID PRINTER \
-  # PROCLANG PROJECTDIR PS1 PS2 PS3 PS4 PWD RANDOM SECONDS SHELL TERM \
-  # TERMCAP TERMINFO TMPDIR TZ USER VISUAL YACC YFLAGS
-  set -- 'https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap08.html'
-  {
-    wget --hsts-file=/dev/null --output-document=- --quiet -- "${1-}" ||
-      curl --fail --show-error --silent --url "${1-}"
-  } 2>/dev/null |
-    sed \
-      -n \
-      -e '/"tent"/ {' \
-      -e '  s/.*>\([[:upper:]]\{1,\}[[:upper:]_]*\).*/\1/p' \
-      -e '}' |
-    LANG='C' LC_ALL='C' sort -u |
-    LANG='C' LC_ALL='C' sort -f |
-    while IFS='' read -r -- variable; do
-      test "$(eval " printf -- '%s\n' \$${variable-}" 2>/dev/null)" = '' ||
-        printf -- '%s:\t%s\n' "${variable-}" "$(eval " printf -- '%s\n' \$${variable-}")"
-    done
-  shift 1
-  #   @TODO:
-  #   printf -- 'ADMIN:%-12s%s\n' "${ADMIN-}"
-  #   because the longest variable names are 11 characters long
   for variable in ARFLAGS IFS MAILPATH PS1 CC LANG MAILRC PS2 CDPATH LC_ALL MAKEFLAGS PS3 CFLAGS LC_COLLATE MAKESHELL PS4 CHARSET LC_CTYPE MANPATH PWD COLUMNS LC_MESSAGES MBOX RANDOM DATEMSK LC_MONETARY MORE SECONDS DEAD LC_NUMERIC MSGVERB SHELL EDITOR LC_TIME NLSPATH TERM ENV LDFLAGS NPROC TERMCAP EXINIT LEX OLDPWD TERMINFO FC LFLAGS OPTARG TMPDIR FCEDIT LINENO OPTERR TZ FFLAGS LINES OPTIND USER GET LISTER PAGER VISUAL GFLAGS LOGNAME PATH YACC HISTFILE LPDEST PPID YFLAGS HISTORY MAIL PRINTER HISTSIZE MAILCHECK PROCLANG HOME MAILER PROJECTDIR; do
-    eval " echo ${variable-}:		\$${variable-}" 2>/dev/null
-  done
+    printf -- '%s: %s\n' "${variable-}" "$(eval " printf -- '%s\n' \$${variable-}")"
+  done |
+    LANG='C' LC_ALL='C' sort -f
 }
 
 ## iCloud
