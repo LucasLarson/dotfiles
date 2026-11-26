@@ -6535,9 +6535,6 @@ pdf_images() {
 
 perltidy_r() {
   set \
-    -o noclobber \
-    -o noglob \
-    -o nounset \
     -o verbose \
     -o xtrace
   command -v -- find_perl_files >/dev/null 2>&1 &&
@@ -6555,9 +6552,6 @@ perltidy_r() {
   done
   {
     set \
-      +o noclobber \
-      +o noglob \
-      +o nounset \
       +o verbose \
       +o xtrace
   } 2>/dev/null
