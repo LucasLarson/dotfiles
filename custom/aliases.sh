@@ -6560,9 +6560,9 @@ perltidy_r() {
 permissions() {
   # restore default file and directory permissions and
   # set owner and group to current user
-  set -o xtrace
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
     return "${?:-1}"
+  set -o xtrace
   chown -R "$(id -u)":"$(id -g)" .
   # make all directories traversable
   find -- . -type d -exec chmod -- 755 {} +
