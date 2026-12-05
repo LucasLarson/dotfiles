@@ -82,17 +82,17 @@ awk_pretty() {
       -e 's/\n{\n/ {\n/g' \
       -e 's/\t/  /g' \
       -e '/^$/ d' | {
-    bat \
-      --language=awk \
-      --paging=never \
-      --style=plain \
-      --wrap=never \
-      -- \
-      - 2>/dev/null ||
-      cat \
+      bat \
+        --language=awk \
+        --paging=never \
+        --style=plain \
+        --wrap=never \
         -- \
-        -
-  }
+        - 2>/dev/null ||
+        cat \
+          -- \
+          -
+    }
 }
 
 base_to_base() {
@@ -362,9 +362,9 @@ cdp() {
         printf -- '\342\200\231' >&2 &&
         printf -- '\n' &&
         CDPATH='.' cd "${1-}" >/dev/null 2>&1 || {
-        printf -- 'unable to perform this operation\n' >&2
-        return 1
-      } &&
+          printf -- 'unable to perform this operation\n' >&2
+          return 1
+        } &&
         printf -- '       into \342\200\230' >&2 &&
         printf -- '%s' "${1-}" &&
         printf -- '\342\200\231' >&2 &&
@@ -1257,15 +1257,15 @@ define() {
           -e 's/'\'' '\''\([[:alnum:]]*sh[^[:space:]]*\)/'\''\n          '\''\1/g' \
           -e '# also move the first shell to be called onto its own indented line' \
           -e 's/" '\''zsh/"\n          '\''zsh/' | {
-        bat \
-          --decorations=never \
-          --language=sh \
-          --paging=never \
-          - 2>/dev/null ||
-          cat \
-            -- \
-            -
-      }
+          bat \
+            --decorations=never \
+            --language=sh \
+            --paging=never \
+            - 2>/dev/null ||
+            cat \
+              -- \
+              -
+        }
       ;;
     esac
   done |
@@ -2226,10 +2226,10 @@ find_editorconfig() {
   set -- "${PWD%/}" &&
     while test "${1-}" != ''; do
       test -f "${1-}"'/.editorconfig' &&
-      printf -- '%s/.editorconfig\n' "${1-}"
+        printf -- '%s/.editorconfig\n' "${1-}"
       set -- "${1%/*}"
     done |
-      awk -- 'BEGIN {
+    awk -- 'BEGIN {
   found = 0
 }
 NF {
@@ -2340,10 +2340,10 @@ find_gitignore() {
   set -- "${PWD%/}" &&
     while test "${1-}" != ''; do
       test -f "${1-}"'/.gitignore' &&
-      printf -- '%s/.gitignore\n' "${1-}"
+        printf -- '%s/.gitignore\n' "${1-}"
       set -- "${1%/*}"
     done |
-      awk -- 'BEGIN {
+    awk -- 'BEGIN {
   found = 0
 }
 NF {
@@ -4691,19 +4691,19 @@ git_shallow() {
   git submodule init &&
     git submodule |
     awk -- '{print $2}' |
-      while IFS='' read -r -- submodule; do
-        # using `--progress`, `--verbose` and `--no-quiet` because
-        # we’re not already in the target directory
-        git -c core.ignoreCase=false clone \
-          --depth 1 \
-          --progress \
-          --shallow-submodules \
-          --template='' \
-          --verbose \
-          -- \
-          "$(git config --file ./.gitmodules --get -- submodule."${submodule-}".url)" \
-          "$(git config --file ./.gitmodules --get -- submodule."${submodule-}".path)"
-      done &&
+    while IFS='' read -r -- submodule; do
+      # using `--progress`, `--verbose` and `--no-quiet` because
+      # we’re not already in the target directory
+      git -c core.ignoreCase=false clone \
+        --depth 1 \
+        --progress \
+        --shallow-submodules \
+        --template='' \
+        --verbose \
+        -- \
+        "$(git config --file ./.gitmodules --get -- submodule."${submodule-}".url)" \
+        "$(git config --file ./.gitmodules --get -- submodule."${submodule-}".path)"
+    done &&
     git submodule update
 }
 
@@ -5440,18 +5440,18 @@ install() {
         -e 's/^\(cask\)/3\1/' |
       # sort output by package name
       LANG='C' LC_ALL='C' sort -f | {
-      printf -- '#!/usr/bin/env ruby\n'
-      printf -- '# frozen_string_literal: true\n\n'
-      sed \
-        -e '# remove the prepended numbers' \
-        -e 's/^[[:digit:]]//' \
-        -e '# restore each comment to a line above its package' \
-        -e 's/\([^#]*\)\(#.*\)/\2\n\1/' \
-        -e '# remove end-of-line “, args: ["HEAD"]”' \
-        -e 's/, args: \["HEAD"\]$//' \
-        -e '# remove @beta, @canary, @dev, etc., but not @2 or @3, etc.' \
-        -e 's/\(.*\)@[[:alpha:]]\{1,\}/\1/g'
-    } >|"${HOMEBREW_BUNDLE_FILE_GLOBAL:-${HOMEBREW_BUNDLE_FILE:-${HOME%/}/.Brewfile}}" &&
+        printf -- '#!/usr/bin/env ruby\n'
+        printf -- '# frozen_string_literal: true\n\n'
+        sed \
+          -e '# remove the prepended numbers' \
+          -e 's/^[[:digit:]]//' \
+          -e '# restore each comment to a line above its package' \
+          -e 's/\([^#]*\)\(#.*\)/\2\n\1/' \
+          -e '# remove end-of-line “, args: ["HEAD"]”' \
+          -e 's/, args: \["HEAD"\]$//' \
+          -e '# remove @beta, @canary, @dev, etc., but not @2 or @3, etc.' \
+          -e 's/\(.*\)@[[:alpha:]]\{1,\}/\1/g'
+      } >|"${HOMEBREW_BUNDLE_FILE_GLOBAL:-${HOMEBREW_BUNDLE_FILE:-${HOME%/}/.Brewfile}}" &&
       chmod -- 755 "${HOMEBREW_BUNDLE_FILE_GLOBAL:-${HOMEBREW_BUNDLE_FILE:-${HOME%/}/.Brewfile}}"
     {
       set \
@@ -7125,14 +7125,14 @@ random_r() {
       -e 's/:posh$//' \
       -e 's/:posh://' |
     sed -e 's/:/\n/g' | while IFS='' read -r -- shell; do
-    { eval " $(printf -- '%s -c \047\042%s\140t\044(Get-Random)\042\047\n' "${shell-}" "${shell-}")" ||
-      eval " $(printf -- '%s -c \047printf -- \047\134\047\047%s\134t\045s\134n\047\134\047\047 "\044{RANDOM}"\047\n' "${shell-}" "${shell-}")"; } |
-      sed \
-        -n \
-        -e '/[[:space:]][[:digit:]]/p' \
-        -e 'q' |
-      LANG='C' LC_ALL='C' sort
-  done 2>/dev/null
+      { eval " $(printf -- '%s -c \047\042%s\140t\044(Get-Random)\042\047\n' "${shell-}" "${shell-}")" ||
+        eval " $(printf -- '%s -c \047printf -- \047\134\047\047%s\134t\045s\134n\047\134\047\047 "\044{RANDOM}"\047\n' "${shell-}" "${shell-}")"; } |
+        sed \
+          -n \
+          -e '/[[:space:]][[:digit:]]/p' \
+          -e 'q' |
+        LANG='C' LC_ALL='C' sort
+    done 2>/dev/null
   awk -vmax="$(getconf -- SHRT_MAX)" -- 'BEGIN {
   srand()
   printf "awk\t%d\n", int(rand() * max)
@@ -7198,13 +7198,13 @@ rename_install() {
   command -v -- rename 2>/dev/null || {
     set -- "${DOTFILES-}"'/bin/rename' 'https://github.com/ap/rename/raw/HEAD/rename' &&
       command -v -- brew >/dev/null 2>&1 && {
-      brew install --HEAD -- "${1##*/}" ||
-        brew install -- "${1##*/}"
-    } ||
+        brew install --HEAD -- "${1##*/}" ||
+          brew install -- "${1##*/}"
+      } ||
       printf -- ':%s:\n' "${PATH-}" | grep -e ':'"${1%/*}"':' >/dev/null 2>&1 && {
-      wget --hsts-file=/dev/null --quiet --output-document="${1-}" -- "${2-}" ||
-        curl --fail --location --show-error --silent --output "${1-}" --url "${2-}"
-    } 2>/dev/null &&
+        wget --hsts-file=/dev/null --quiet --output-document="${1-}" -- "${2-}" ||
+          curl --fail --location --show-error --silent --output "${1-}" --url "${2-}"
+      } 2>/dev/null &&
       chmod -- 755 "${1-}"
   }
 }
@@ -7655,16 +7655,16 @@ sed_pretty() {
       --simplify \
       -- \
       - | {
-    bat \
-      --decorations=never \
-      --language=sh \
-      --paging=never \
-      -- \
-      - 2>/dev/null ||
-      cat \
+      bat \
+        --decorations=never \
+        --language=sh \
+        --paging=never \
         -- \
-        -
-  }
+        - 2>/dev/null ||
+        cat \
+          -- \
+          -
+    }
   printf -- '%s\n' "${@}" |
     gsed \
       --debug \
@@ -7691,16 +7691,16 @@ sed_pretty() {
       --simplify \
       -- \
       - | {
-    bat \
-      --decorations=never \
-      --language=sh \
-      --paging=never \
-      -- \
-      - 2>/dev/null ||
-      cat \
+      bat \
+        --decorations=never \
+        --language=sh \
+        --paging=never \
         -- \
-        -
-  }
+        - 2>/dev/null ||
+        cat \
+          -- \
+          -
+    }
 }
 alias sed_debug='sed_pretty'
 
@@ -9222,11 +9222,11 @@ zshoptions_search() {
   printf "\n"
 }' |
     tee -- /dev/tty | {
-    xclip -selection clipboard ||
-      xsel --clipboard --input ||
-      pbcopy -pboard general ||
-      cat -- -
-  } >/dev/null 2>&1
+      xclip -selection clipboard ||
+        xsel --clipboard --input ||
+        pbcopy -pboard general ||
+        cat -- -
+    } >/dev/null 2>&1
 }
 
 ## zero-width space, shrug, and sparkle

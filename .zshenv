@@ -88,17 +88,17 @@ find -- \
   -path "${HOME%/}"'/.ssh/*' -prune -o \
   -type d \
   -print 2>/dev/null | while IFS='' read -r -- directory; do
-  find -- "${directory-}" \
-    -type f \
-    -exec chmod -- 600 {} +
-  find -- "${directory-}" \
-    -name '*.pub' \
-    -type f \
-    -exec chmod -- 644 {} +
-  find -- "${directory-}" \
-    -type d \
-    -exec chmod -- 700 {} +
-done
+    find -- "${directory-}" \
+      -type f \
+      -exec chmod -- 600 {} +
+    find -- "${directory-}" \
+      -name '*.pub' \
+      -type f \
+      -exec chmod -- 644 {} +
+    find -- "${directory-}" \
+      -type d \
+      -exec chmod -- 700 {} +
+  done
 # GPG
 export GPG_TTY="${TTY-}"
 
