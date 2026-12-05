@@ -66,9 +66,9 @@ command -v -- apk >/dev/null 2>&1 || {
   # configure only main and community repositories at first
   { test -d '/etc' || mkdir -- '/etc'; } &&
     { test -d '/etc/apk' || mkdir -- '/etc/apk'; } && {
-    printf -- 'https://dl-cdn.alpinelinux.org/alpine/latest-stable/main\n'
-    printf -- 'https://dl-cdn.alpinelinux.org/alpine/latest-stable/community\n'
-  } >'/etc/apk/repositories'
+      printf -- 'https://dl-cdn.alpinelinux.org/alpine/latest-stable/main\n'
+      printf -- 'https://dl-cdn.alpinelinux.org/alpine/latest-stable/community\n'
+    } >'/etc/apk/repositories'
 
   # update
   { set +o xtrace; } 2>/dev/null
@@ -84,11 +84,11 @@ command -v -- apk >/dev/null 2>&1 || {
   test -d '/usr/share/man/man2' &&
   test -d '/usr/share/man/man4' &&
   test -d '/usr/share/man/man6'; } || {
-  { set +o xtrace; } 2>/dev/null
-  printf -- 'installing man pages...\n' >&2
-  set -o xtrace
-  install man-pages
-}
+    { set +o xtrace; } 2>/dev/null
+    printf -- 'installing man pages...\n' >&2
+    set -o xtrace
+    install man-pages
+  }
 command -v -- mandoc >/dev/null 2>&1 || {
   { set +o xtrace; } 2>/dev/null
   printf -- 'installing mandoc for man pages...\n' >&2
@@ -108,22 +108,22 @@ command -v -- less >/dev/null 2>&1 || {
 install coreutils
 { command -v -- coreutils >/dev/null 2>&1 &&
   find -- . --version 2>/dev/null | grep -e 'findutils' >/dev/null 2>&1; } || {
-  { set +o xtrace; } 2>/dev/null
-  printf -- 'installing Linux utilities...\n' >&2
-  set -o xtrace
-}
+    { set +o xtrace; } 2>/dev/null
+    printf -- 'installing Linux utilities...\n' >&2
+    set -o xtrace
+  }
 install util-linux pciutils usbutils coreutils binutils findutils grep wget curl openssl sudo sed attr dialog readline
 
 # add additional Alpine Linux repositories if applicable
 command -v -- apk >/dev/null 2>&1 &&
   test -s '/etc/apk/repositories' && {
-  {
-    printf -- 'https://dl-cdn.alpinelinux.org/alpine/edge/main\n'
-    printf -- 'https://dl-cdn.alpinelinux.org/alpine/edge/community\n'
-    printf -- 'https://dl-cdn.alpinelinux.org/alpine/edge/testing\n'
-  } >>'/etc/apk/repositories' &&
-    apk update
-}
+    {
+      printf -- 'https://dl-cdn.alpinelinux.org/alpine/edge/main\n'
+      printf -- 'https://dl-cdn.alpinelinux.org/alpine/edge/community\n'
+      printf -- 'https://dl-cdn.alpinelinux.org/alpine/edge/testing\n'
+    } >>'/etc/apk/repositories' &&
+      apk update
+  }
 
 # ssh
 # https://wiki.alpinelinux.org/w/index.php?oldid=13842&title=Setting_up_a_ssh-server#OpenSSH
