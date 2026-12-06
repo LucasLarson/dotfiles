@@ -275,7 +275,7 @@ braces() {
         -e '# do not apply to awk content' \
         -e '/awk /! {' \
         -e '# replace uncommented ＄var/＄var[@] with "＄{var-}"/"＄{var[@]-}"' \
-        -e 's/^\([^#]*\)\$\([a-zA-Z0-9_][a-zA-Z0-9_]*\(\[[^]]\{1,\}\]\)\{0,1\}\)/\1\${\2-}/g' \
+        -e "$(printf -- 's/^\([^#]*\)\\\044\([a-zA-Z0-9_][a-zA-Z0-9_]*\(\[[^]]\{1,\}\]\)\{0,1\}\)/\\1\044{\\2-}/g\n')" \
         -e '# replace dollar-# with "dollar-{#}"' \
         -e '# TO DELETE superseded by next line s/[[:space:]][[:space:]]*"\{0,1\}\(\$\)\#-*"\{0,1\}[[:space:]][[:space:]]*/ "\1{#}" /g' \
         -e 's/[[:space:]][[:space:]]*"\{0,1\}\(\$\)\#-*"\{0,1\}/ "\1{#}"/g' \
@@ -7973,7 +7973,7 @@ shfmt_r_() {
       cp -f -p -- "${file-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" &&
       awk -- 'match($0,/((\$ \+ .*]))/) { tgt=substr($0,RSTART,RLENGTH); gsub(/ /,"",tgt); $0=substr($0,1,RSTART-1) tgt substr($0,RSTART+RLENGTH) } 1; {gsub(/\(\($\+commands\[(.+)\]\)\)/, "\\1")}' "${file-}" >"${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" &&
       sed \
-        -e 's/\$\([a-zA-Z1-9_][a-zA-Z0-9_]*\(\[[^]]\{1,\}\]\)\{0,1\}\)/\${\1}/g' \
+        -e "$(printf -- 's/\\\044\([a-zA-Z1-9_][a-zA-Z0-9_]*\(\[[^]]\{1,\}\]\)\{0,1\}\)/\044{\\1}/g\n')" \
         -e 's/(([[:space:]]*\$[[:space:]]*+[[:space:]]*\([^)]*\)))/(($+\1))/g' \
         -e 's/\[\([^[:space:]]*\)[[:space:]]*\([^[:space:]]*\)[[:space:]]*\([^[:space:]]*\)\]/\[\1\2\3\]/g' \
         "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" >"${file-}"
@@ -7998,7 +7998,7 @@ shfmt_r_r_() {
       mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp' &&
       cp -f -p -- "${file-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" &&
       sed \
-        -e 's/^\([^#]*\)\$\([a-zA-Z1-9_][a-zA-Z0-9_]*\(\[[^]]\{1,\}\]\)\{0,1\}\)/\1\${\2}/g' \
+        -e "$(printf -- 's/^\([^#]*\)\\\044\([a-zA-Z1-9_][a-zA-Z0-9_]*\(\[[^]]\{1,\}\]\)\{0,1\}\)/\\1\044{\\2}/g\n')" \
         -e 's/^\([^#]*\)\(([[:space:]]*\$[[:space:]]*+[[:space:]]*\([^)]*\))\)/\1(($+\3))/g' \
         -e 's/^\([^#]*\)\[\([^[:space:]]*\)[[:space:]]*\([^[:space:]]*\)[[:space:]]*\([^[:space:]]*\)\]/\1\[\2\3\4\]/g' \
         "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" >"${file-}"
@@ -8023,7 +8023,7 @@ shfmt_r_r_r() {
       mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp' &&
       cp -f -p -- "${file-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" &&
       sed \
-        -e 's/^\([^#]*\)\$\([a-zA-Z1-9_][a-zA-Z0-9_]*\(\[[^]]\{1,\}\]\)\{0,1\}\)/\1\${\2}/g' \
+        -e "$(printf -- 's/^\([^#]*\)\\\044\([a-zA-Z1-9_][a-zA-Z0-9_]*\(\[[^]]\{1,\}\]\)\{0,1\}\)/\\1\044{\\2}/g\n')" \
         -e 's/^\([^#]*\)\(([[:space:]]*\$[[:space:]]*+[[:space:]]*\([^)]*\))\)/\1(($+\3))/g' \
         -e 's/^\([^#]*\)\[\([^[:space:]]*\)[[:space:]]*\([^[:space:]]*\)[[:space:]]*\([^[:space:]]*\)\]/\1\[\2\3\4\]/g' \
         "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" >"${file-}"
