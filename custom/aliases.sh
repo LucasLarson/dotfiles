@@ -4764,7 +4764,7 @@ gst_c() {
       -name 'index.lock' -o \
       -name 'index.stash.*' \
       ')' \
-      -delete
+      -exec rm -f -R -- {} +
 }
 git_stash_pop() {
   # https://stackoverflow.com/q/51275777
@@ -4812,7 +4812,7 @@ git_submodule_cleanup() {
         -path '*/.git/modules/*index.stash.*' -o \
         -path '*/.git/modules/*.gitstatus.*' \
         ')' \
-        -delete
+        -exec rm -f -R -- {} +
   done
   git submodule foreach --recursive 'git reset --hard --recurse-submodules'
   git submodule foreach --recursive 'git stash clear'
