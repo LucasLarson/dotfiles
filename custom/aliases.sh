@@ -5802,6 +5802,13 @@ jsonlint_r() {
 
 ## last
 alias last_character='tail -c -1'
+last_argument() {
+  test "${#}" -eq 0 &&
+    printf -- '%s\n' last_argument &&
+    return
+  # https://git.sr.ht/~q3cpma/scripts/commit/3fb5d9dbce9#util.sh-1-7
+  eval " printf -- '%s\n' \"\${${#}-}\""
+}
 last_word() {
   test "${#}" -gt 0 ||
     # EX_USAGE
