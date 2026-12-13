@@ -4833,6 +4833,22 @@ git_submodule_update() {
 }
 alias gsu='git_submodule_update'
 
+git_file_is_inside_submodule() {
+  test "${#}" -eq 1 ||
+    # EX_USAGE
+    return 64
+  case "$(
+    # argument may be:
+    #   a submodule directory or
+    git -C "${1-}" rev-parse --show-superproject-working-tree 2>/dev/null ||
+      # a submodule file
+      git -C "$(dirname -- "${1-}")" rev-parse --show-superproject-working-tree 2>/dev/null
+  )" in
+  '') return 1 ;;
+  *) return 0 ;;
+  esac
+}
+
 alias gtag='git --no-pager tag --sort=creatordate'
 
 git_tag_edit() {
