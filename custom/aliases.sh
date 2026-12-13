@@ -5192,12 +5192,6 @@ headers() {
   test "${#}" -gt 0 ||
     # EX_USAGE
     return 64
-  set \
-    -o noclobber \
-    -o noglob \
-    -o nounset \
-    -o verbose \
-    -o xtrace
   for host in "${@}"; do
     # https://github.com/wincent/wincent/commit/fb6c4e8713
     curl \
@@ -5208,14 +5202,6 @@ headers() {
       --silent \
       --url "${host-}"
   done
-  {
-    set \
-      +o noclobber \
-      +o noglob \
-      +o nounset \
-      +o verbose \
-      +o xtrace
-  } 2>/dev/null
 }
 
 hooks_r() {
