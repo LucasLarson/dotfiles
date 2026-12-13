@@ -469,7 +469,7 @@ clang_format() {
 
   # permit arguments in any order
   # https://salsa.debian.org/debian/debianutils/blob/c2a1c435ef/savelog
-  while getopts -- 'i:s:w:' opt; do
+  while getopts 'i:s:w:' opt; do
     case "${opt-}" in
     i)
       export IndentWidth="${OPTARG-}"
@@ -5100,7 +5100,7 @@ hash_abbreviate() {
   test "${#}" -gt 0 ||
     # EX_USAGE
     return 64
-  while getopts -- 'l:' opt; do
+  while getopts 'l:' opt; do
     case "${opt-}" in
     l)
       length="${OPTARG-}"
@@ -7494,7 +7494,7 @@ sc() {
 }
 
 sca() {
-  while getopts -- 's:' opt; do
+  while getopts 's:' opt; do
     case "${opt-}" in
     s)
       shell="${OPTARG:-sh}"
