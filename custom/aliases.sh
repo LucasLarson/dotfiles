@@ -210,8 +210,7 @@ bash_pretty_overwrite() {
     -path '*/node_modules' -prune -o \
     -name '*.bash' \
     -type f \
-    -exec sh -C -e -f -u -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 ||
-  ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+    -exec sh -C -e -f -u -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 &&
   git mv --force --verbose -- "${1-}" "${1%.bash}"
 ' _ {} ';'
 }
@@ -252,8 +251,7 @@ black_r() {
     ')' \
     -type f \
     -exec sh -c -- 'for file in "${@}"; do
-  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-    ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
     black --preview --verbose -- "${file-}"
 done' _ {} +
 }
@@ -631,7 +629,7 @@ clang_format() {
     -name '*.[Xx][Pp][Mm]' \
     ')' \
     -type f \
-    -exec sh -c -- 'for file in "${@}"; do ! grep -e '\''^#!.*sh'\'' -e '\''moderni.*sh'\'' -- "${file-}" >/dev/null 2>&1 && git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 && clang-format -i --style "{ColumnLimit: ${ColumnLimit:-79}, IndentWidth: ${IndentWidth:-2}, SpacesBeforeTrailingComments: ${SpacesBeforeTrailingComments:-2}}" --verbose -- "${file-}"; done' _ {} + 2>&1 |
+    -exec sh -c -- 'for file in "${@}"; do ! grep -e '\''^#!.*sh'\'' -e '\''moderni.*sh'\'' -- "${file-}" >/dev/null 2>&1 && git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 && clang-format -i --style "{ColumnLimit: ${ColumnLimit:-79}, IndentWidth: ${IndentWidth:-2}, SpacesBeforeTrailingComments: ${SpacesBeforeTrailingComments:-2}}" --verbose -- "${file-}"; done' _ {} + 2>&1 |
     sed \
       -e 's/ \[1\/1\]//' >&2
   unset ColumnLimit >/dev/null 2>&1 || ColumnLimit=''
@@ -772,8 +770,7 @@ cleanup() {
     -size 0 \
     -type f \
     -exec sh -C -f -u -x -c -- 'test "$(git -C "${1%/*}" rev-parse --show-superproject-working-tree)" = '\'''\'' ||
-  git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 ||
-  ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 &&
   mkdir -p -- "${target%/}/${1%/*}_${now-}" &&
   mv -v -- "${1-}" "${target%/}/${1%/*}_${now-}/${1##*/}"
 ' _ {} ';'
@@ -1015,8 +1012,7 @@ cpplint_r() {
     -name '*.[Xx][Pp][Mm]' \
     ')' \
     -type f \
-    -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 ||
-  ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+    -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 &&
   cpplint --counting=detailed --verbose=0 --filter=-legal/copyright -- "${1-}"
 ' _ {} ';' 2>&1
 }
@@ -3567,9 +3563,8 @@ fish_r() {
     -name '*.fish' \
     -type f \
     -exec sh -x -c -- 'for file in "${@}"; do
-git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-  ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
-  fish_indent --write -- "${file-}"
+  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
+    fish_indent --write -- "${file-}"
 done' _ {} +
 }
 
@@ -3718,8 +3713,7 @@ flawfinder_r() {
     ')' \
     -type f \
     -exec sh -x -c -- 'for file in "${@}"; do
-  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-    ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
     flawfinder --error-level=1 --minlevel=0 -- "${file-}"
 done' _ {} +
 }
@@ -4977,8 +4971,7 @@ gofmt_r() {
     -path '*/vendor' -prune -o \
     -name '*.go' \
     -type f \
-    -exec sh -C -e -f -u -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 ||
-  ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+    -exec sh -C -e -f -u -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 &&
   gofumpt -extra -w -- "${1-}"
 ' _ {} ';'
   {
@@ -5711,8 +5704,7 @@ javascript_prettier_r() {
     ! -name '*.[Mm][Ii][Nn].[Jj][Ss]' \
     -type f \
     -exec sh -x -c -- 'for file in "${@}"; do
-  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-    ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
     prettier --log-level log --write -- "${file-}"
 done' _ {} +
 }
@@ -5794,8 +5786,7 @@ jsonlint_r() {
     # EX_UNAVAILABLE
     return 69
   find_json_files | while IFS='' read -r -- file; do
-    git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-      ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+    git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
       prettier --log-level log --parser json --write -- "${file-}"
   done
 }
@@ -6197,7 +6188,7 @@ markdownlint_r() {
     ! -name 'changelog.md' \
     ! -name '[Cc][Hh][Aa][Nn][Gg][Ee]*[Ll][Oo][Gg]*.[Mm]*[Dd]*' \
     -type f \
-    -exec sh -x -c -- 'configuration="$(find -- "${XDG_CONFIG_HOME:-${HOME%/}/.config}"'\''/markdownlint/config.json'\'' "${HOME%/}"'\''/.markdownlint.json'\'' "${HOME%/}"'\''/.markdownlint.yml'\'' /dev/null -exec ls -S -- {} + 2>/dev/null | sed -e '\''1 q'\'')" && for file in "${@}"; do git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 && markdownlint --config="${configuration-}" --disable MD013 MD033 --dot --fix -- "${file-}"; done' _ {} +
+    -exec sh -x -c -- 'configuration="$(find -- "${XDG_CONFIG_HOME:-${HOME%/}/.config}"'\''/markdownlint/config.json'\'' "${HOME%/}"'\''/.markdownlint.json'\'' "${HOME%/}"'\''/.markdownlint.yml'\'' /dev/null -exec ls -S -- {} + 2>/dev/null | sed -e '\''1 q'\'')" && for file in "${@}"; do git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 && markdownlint --config="${configuration-}" --disable MD013 MD033 --dot --fix -- "${file-}"; done' _ {} +
   {
     set \
       +o verbose \
@@ -6554,8 +6545,7 @@ perltidy_r() {
     -o verbose \
     -o xtrace
   find_perl_files | while IFS='' read -r -- file; do
-    git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-      ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+    git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
       test -s "${file-}" &&
       test ! -L "${file-}" &&
       mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/perltidy' &&
@@ -6781,7 +6771,7 @@ plist_r() {
         -name '*.xcuserstate' \
         ')' \
         -type f \
-        -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 && plutil -convert xml1 -o /tmp/"${1##*/}" -- "${1-}" && sed -e '\''# replace tabs with two spaces each'\'' -e '\''s/\t/  /g'\'' -e '\''# insert each indented line by two more spaces'\'' -e '\''s/^  /    /'\'' -e '\''# indent top-level <dict> elements by two spaces'\'' -e '\''s/^\(<\/\{0,1\}dict>\)/  \1/'\'' /tmp/"${1##*/}" >"${1-}"' _ {} ';'
+        -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 && plutil -convert xml1 -o /tmp/"${1##*/}" -- "${1-}" && sed -e '\''# replace tabs with two spaces each'\'' -e '\''s/\t/  /g'\'' -e '\''# insert each indented line by two more spaces'\'' -e '\''s/^  /    /'\'' -e '\''# indent top-level <dict> elements by two spaces'\'' -e '\''s/^\(<\/\{0,1\}dict>\)/  \1/'\'' /tmp/"${1##*/}" >"${1-}"' _ {} ';'
     else
       while test "${#}" -gt 0; do
         plutil -convert xml1 -o "${TMPDIR:-/tmp}"'/'"${1##*/}" -- "${1-}" &&
@@ -7421,8 +7411,7 @@ rubocop_r() {
     # EX_UNAVAILABLE
     return 69
   find_ruby_files | while IFS='' read -r -- file; do
-    git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-      ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+    git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
       rubocop \
         --autocorrect-all \
         --extra-details \
@@ -7444,8 +7433,7 @@ rustfmt_r() {
   find -- . \
     -name '*.rs' \
     -type f \
-    -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 ||
-  ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+    -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 &&
   rustfmt --emit files --verbose -- "${1-}"
 ' _ {} ';'
   {
@@ -8321,8 +8309,7 @@ stylelint_r() {
     ')' \
     -type f \
     -exec sh -x -c -- 'for file in "${@}"; do
-  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-    ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
     npm exec -- stylelint --allow-empty-input --color --config="${configuration-}" --fix --formatter=verbose --ignore-disables --report-descriptionless-disables --report-invalid-scope-disables --report-needless-disables -- "${file-}"
 done' _ {} +
   {
@@ -8345,8 +8332,7 @@ swiftlint_r() {
     ')' \
     -type f \
     -exec sh -x -c -- 'for file in "${@}"; do
-  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-    ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
     swiftlint lint --enable-all-rules --fix --format --progress -- "${file-}"
 done' _ {} +
 }
@@ -8555,8 +8541,7 @@ textlint_r() {
     ! -name '[Ll][Ii][Cc][Ee][Nn][CcSs][Ee]*' \
     -type f \
     -exec sh -x -c -- 'for file in "${@}"; do
-  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-    ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
     npm exec -- textlint --experimental --fix --rule terminology -- "${file-}"
 done' _ {} +
   {
@@ -9074,8 +9059,7 @@ yamllint_r() {
     ')' \
     -type f \
     -exec sh -c -- 'for file in "${@}"; do
-  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-    ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
     yamllint --format colored --strict -- "${file-}"
 done' _ {} +
 }
@@ -9125,8 +9109,7 @@ yaml_prettier_r() {
     ')' \
     -type f \
     -exec sh -c -- 'for file in "${@}"; do
-  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 ||
-    ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+  git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
     prettier --log-level log --write -- "${file-}"
 done' _ {} +
 }
