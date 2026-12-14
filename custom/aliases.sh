@@ -6482,6 +6482,9 @@ command -v -- xdg-open >/dev/null 2>&1 ||
 
 ## pax
 unpax() {
+  test "${#}" -gt 0 ||
+    # EX_USAGE
+    return 64
   while test "${#}" -gt 0; do
     uncompress -f -v -- "${1-}" &&
       set -- "${1%.Z}"
