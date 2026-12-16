@@ -1636,7 +1636,7 @@ exif_copy_tags() {
   test -s "${1-}" &&
     test -s "${2-}" &&
     test ! -L "${2-}" &&
-    git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
+    git ls-files --error-unmatch -- "${2-}" >/dev/null 2>&1 &&
     exiftool \
       -preserve \
       -overwrite_original \
@@ -6361,6 +6361,7 @@ ocr() {
   for file in "${@}"; do
     test -s "${file-}" &&
       test ! -L "${file-}" &&
+      git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
       case "${file-}" in
       *.[Pp][Dd][Ff])
         # useful when processing multiple files
@@ -6696,6 +6697,7 @@ pledit() {
   for file in "${@}"; do
     test -s "${file-}" &&
       test ! -L "${file-}" &&
+      git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
       # convert the binary file to XML
       plutil -convert xml1 -- "${file-}" &&
       # open with the default editor
@@ -7337,9 +7339,9 @@ rename_with_dimensions() {
     -o verbose \
     -o xtrace
   for file in "${@}"; do
-    git rev-parse --is-inside-work-tree >/dev/null 2>&1 &&
-      test -s "${file-}" &&
+    test -s "${file-}" &&
       test ! -L "${file-}" &&
+      git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
 
       # if extracting the image dimensions works...
       exiftool -ImageSize -short3 -- "${file-}" >/dev/null 2>&1 &&
@@ -7733,6 +7735,7 @@ shellcheck_d() {
   while test "${#}" -gt 0; do
     test -s "${1-}" &&
       test ! -L "${1-}" &&
+      git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 &&
       rm -f -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/'"${1##*/}" &&
       cp -f -p -- "${1-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/'"${1##*/}" &&
       sed \
@@ -7886,6 +7889,7 @@ shf() {
   for file in "${@}"; do
     test -s "${file-}" &&
       test ! -L "${file-}" &&
+      git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
       shfmt --indent 2 --language-dialect bash --simplify --write -- "${file-}"
   done
   {
@@ -7965,10 +7969,10 @@ shfmt_r_() {
     return 64
   set -o xtrace
   for file in "${@}"; do
-    shfmt --indent 2 --language-dialect bash --simplify --write -- "${file-}" &&
-      test -s "${file-}" &&
-      # prevent overwriting symlinks and turning them into regular files
+    test -s "${file-}" &&
       test ! -L "${file-}" &&
+      git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
+      shfmt --indent 2 --language-dialect bash --simplify --write -- "${file-}" &&
       mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp' &&
       cp -f -p -- "${file-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" &&
       awk -- 'match($0,/((\$ \+ .*]))/) { tgt=substr($0,RSTART,RLENGTH); gsub(/ /,"",tgt); $0=substr($0,1,RSTART-1) tgt substr($0,RSTART+RLENGTH) } 1; {gsub(/\(\($\+commands\[(.+)\]\)\)/, "\\1")}' "${file-}" >"${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" &&
@@ -7991,10 +7995,10 @@ shfmt_r_r_() {
     return 64
   set -o xtrace
   for file in "${@}"; do
-    shfmt --indent 2 --language-dialect bash --simplify --write -- "${file-}" &&
-      test -s "${file-}" &&
-      # prevent overwriting symlinks and turning them into regular files
+    test -s "${file-}" &&
       test ! -L "${file-}" &&
+      git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
+      shfmt --indent 2 --language-dialect bash --simplify --write -- "${file-}" &&
       mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp' &&
       cp -f -p -- "${file-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/tmp/'"${file##*/}" &&
       sed \
