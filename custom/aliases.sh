@@ -9204,13 +9204,14 @@ zshoptions_search() {
   test "${#}" -eq 1 ||
     # EX_USAGE
     return 64
-  printf -- '%s\n' "${1-}" |
-    sed \
-      -e 's/_//g' \
-      -e 's/^[[:space:]]*//' \
-      -e 's/^[Nn][Oo]//' \
-      -e 's/[[:space:]]*$//' |
-    awk -- '{
+  set -- "$(
+    printf -- '%s\n' "${1-}" |
+      sed \
+        -e 's/_//g' \
+        -e 's/^[[:space:]]*//' \
+        -e 's/^[Nn][Oo]//' \
+        -e 's/[[:space:]]*$//' |
+      awk -- '{
   for (i = 1; i <= length($0); i++) {
     printf "[%s%s]", toupper(substr($0, i, 1)), tolower(substr($0, i, 1))
     # skip printing `_*` after the last character
@@ -9219,13 +9220,16 @@ zshoptions_search() {
     }
   }
   printf "\n"
-}' |
-    tee -- /dev/tty | {
+}'
+  )" &&
+    printf -- '%s\n' "${1-}" &&
+    # print again to clipboard without trailing newline; hide errors
+    printf -- '%s' "${1-}" | {
       xclip -selection clipboard ||
         xsel --clipboard --input ||
-        pbcopy -pboard general ||
-        cat -- -
-    } >/dev/null 2>&1
+        pbcopy -pboard general
+    } >/dev/null 2>&1 ||
+    true
 }
 
 ## zero-width space, shrug, and sparkle
