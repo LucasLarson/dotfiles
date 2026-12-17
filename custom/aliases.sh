@@ -4718,14 +4718,12 @@ git_show() {
       sed -e 's/^/.\//'
     ;;
   *)
-    # if `gsh $(gic)` returns >1 results, then show them all
-    # but default to `HEAD` if no arguments are given
-    if test "${#}" -eq 0; then
+    test "${#}" -eq 0 &&
       set -- HEAD
-    fi
-    git show "${1-}" 2>/dev/null ||
-      git show "${1-}" --
-    # shift <- no. because it will allow this to run twice
+    while test "${#}" -gt 0; do
+      git show --abbrev-commit "${1-}" --
+      shift 1
+    done
     ;;
   esac
 }
