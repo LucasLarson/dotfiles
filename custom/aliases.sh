@@ -379,7 +379,6 @@ cdp() {
 
 cdx_to_csv() {
   # https://web.archive.org/cdx/search/cdx?url=popkorn.it/*&output=json
-  # https://claude.ai/chat/13791398-d210-48ba-904d-c529be5272c0
   command -v -- jq >/dev/null 2>&1 ||
     # EX_UNAVAILABLE
     return 69
@@ -5263,7 +5262,6 @@ hundo() {
   cp -f -p -- "${HISTFILE-}" "${XDG_DATA_HOME:-${HOME%/}/.local/share}"'/Trash/'"${HISTFILE##*/}" &&
     printf -- '\044{HISTFILE-}:\t%s\n' "${HISTFILE-}" &&
     # remove only the second-to-last line (the last line is now this command)
-    # https://claude.ai/chat/93b3785b-0342-4f1e-8d0a-6b553832ddd3
     # \$-1d:
     #     \: escapes the following dollar sign
     #     $: refers to the last line of the file
@@ -8775,7 +8773,6 @@ url_to_filename() {
       -e 's|/*-*/tree/|/|' \
       -e 's|/*-*/commit/|/|' \
       -e '# replace slash plus up to 40 hexadecimal characters with “@” plus their first 7' \
-      -e '# https://chat.com/share/67cdc568-5cec-8007-99a4-57fb960a96e3' \
       -e 's|/\([[:xdigit:]]\)\([[:xdigit:]]\)\([[:xdigit:]]\)\([[:xdigit:]]\)\([[:xdigit:]]\)\([[:xdigit:]]\)\([[:xdigit:]]\)[[:xdigit:]]\{33\}|@\1\2\3\4\5\6\7|g' \
       -e '# replace slashes with “∕”' \
       -e 's|/|'"$(LC_ALL='C' printf -- '\342\210\225')"'|g' \
