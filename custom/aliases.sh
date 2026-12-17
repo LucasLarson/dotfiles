@@ -378,7 +378,7 @@ cdp() {
 }
 
 cdx_to_csv() {
-  # https://web.archive.org/cdx/search/cdx?url=popkorn.it/*&output=json
+  # https://web.archive.org/cdx/search/cdx?output=json&url=example.com/*
   command -v -- jq >/dev/null 2>&1 ||
     # EX_UNAVAILABLE
     return 69
