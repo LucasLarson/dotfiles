@@ -426,13 +426,14 @@ changelog_find_newest() {
 }
 
 checkbashisms_r() {
-  find_shell_scripts | while IFS='' read -r -- file; do
-    checkbashisms --extra --force --lint --newline --posix "${file-}" 2>&1 |
-      sed \
-        -e '# skip warnings about commands prepended by "command", which POSIX does allow' \
-        -e '# https://pubs.opengroup.org/onlinepubs/9699919799/utilities/command.html#tag_20_22_03' \
-        -e '/warning.*command.*with option other than -p, -v or -V/ d'
-  done
+  find_shell_scripts |
+    while IFS='' read -r -- file; do
+      checkbashisms --extra --force --lint --newline --posix "${file-}" 2>&1 |
+        sed \
+          -e '# skip warnings about commands prepended by "command", which POSIX does allow' \
+          -e '# https://pubs.opengroup.org/onlinepubs/9699919799/utilities/command.html#tag_20_22_03' \
+          -e '/warning.*command.*with option other than -p, -v or -V/ d'
+    done
 }
 
 clang_r() {
@@ -811,7 +812,8 @@ cleanup() {
             ! -size 0 \
             -type f \
             -print || true
-        } 2>/dev/null | while IFS='' read -r -- file; do
+        } 2>/dev/null |
+        while IFS='' read -r -- file; do
           ed -s -- "${file-}" <<EOF
 1,\$ s/	/  /g
 w
@@ -4125,16 +4127,17 @@ gdb() {
     set \
       -o verbose \
       -o xtrace
-    printf -- 'main\nmaster\ntrunk\nHEAD\nmainline\ndefault\ndevelopment\n' | while IFS='' read -r -- branch; do
-      {
-        test "$(git branch --list -- "${branch-}")" != '' &&
-          printf -- '%s\n' "${branch-}" &&
-          return 0
-      } || {
-        printf -- 'error\n' >&2
-        return 1
-      }
-    done
+    printf -- 'main\nmaster\ntrunk\nHEAD\nmainline\ndefault\ndevelopment\n' |
+      while IFS='' read -r -- branch; do
+        {
+          test "$(git branch --list -- "${branch-}")" != '' &&
+            printf -- '%s\n' "${branch-}" &&
+            return 0
+        } || {
+          printf -- 'error\n' >&2
+          return 1
+        }
+      done
   )
 }
 
@@ -4374,18 +4377,20 @@ gls() {
 }
 
 git_ls_modified() {
-  git ls-files --deduplicate | while IFS='' read -r -- file; do
-    git --no-pager log \
-      --date=local \
-      --max-count=1 \
-      --format='%ai%x09./'"${file-}" \
-      -- \
-      "${file-}"
-  done
+  git ls-files --deduplicate |
+    while IFS='' read -r -- file; do
+      git --no-pager log \
+        --date=local \
+        --max-count=1 \
+        --format='%ai%x09./'"${file-}" \
+        -- \
+        "${file-}"
+    done
   # https://gist.github.com/8775224
-  git ls-tree --name-only HEAD -- . | while IFS='' read -r -- file; do
-    printf -- '%s\t./%s\n' "$(git log --format='%ci' --max-count=1 -- "${file-}")" "${file-}"
-  done
+  git ls-tree --name-only HEAD -- . |
+    while IFS='' read -r -- file; do
+      printf -- '%s\t./%s\n' "$(git log --format='%ci' --max-count=1 -- "${file-}")" "${file-}"
+    done
 }
 
 #########
@@ -4849,18 +4854,19 @@ git_tag_edit() {
 
 git_tags_by_date() {
   # https://github.com/crowdbotics-apps/firemeapp-3088/blob/cad844a221/client/app/components/linux/Sourcetree-Beta.app/Contents/Resources/git-tags-by-date.sh
-  git tag --list | while IFS='' read -r -- tag; do
-    printf -- '%s\t%s\n' "$(git log --max-count=1 --format='%cd' --date=format:'%F' "${tag-}" --)" "${tag-}"
-  done | {
-    case "${1-}" in
-    -r | --reverse)
-      LANG='C' LC_ALL='C' sort -n -r
-      ;;
-    *)
-      LANG='C' LC_ALL='C' sort -n
-      ;;
-    esac
-  }
+  git tag --list |
+    while IFS='' read -r -- tag; do
+      printf -- '%s\t%s\n' "$(git log --max-count=1 --format='%cd' --date=format:'%F' "${tag-}" --)" "${tag-}"
+    done | {
+      case "${1-}" in
+      -r | --reverse)
+        LANG='C' LC_ALL='C' sort -n -r
+        ;;
+      *)
+        LANG='C' LC_ALL='C' sort -n
+        ;;
+      esac
+    }
 }
 alias gtags_by_date='git_tags_by_date'
 
@@ -5376,26 +5382,28 @@ install() {
     } 2>/dev/null
     case "${1-}" in
     environment*)
-      brew list -1 --formula | while IFS='' read -r -- formula; do
-        if brew info --formula -- "${formula-}" |
-          grep \
-            -e 'print the names of formulae where there is a § Caveats' \
-            -e ' Caveats' \
-            >/dev/null 2>&1; then
-          printf -- '%s\n' "${formula-}"
-        fi
-      done
+      brew list -1 --formula |
+        while IFS='' read -r -- formula; do
+          if brew info --formula -- "${formula-}" |
+            grep \
+              -e 'print the names of formulae where there is a § Caveats' \
+              -e ' Caveats' \
+              >/dev/null 2>&1; then
+            printf -- '%s\n' "${formula-}"
+          fi
+        done
       ;;
     *)
-      brew list -1 --formula | while IFS='' read -r -- formula; do
-        if brew info --formula -- "${formula-}" |
-          grep \
-            -e 'print the names of formulae where environmental-variable modification is suggested' \
-            -e '[[:upper:]]=' \
-            >/dev/null 2>&1; then
-          printf -- '%s\n' "${formula-}"
-        fi
-      done
+      brew list -1 --formula |
+        while IFS='' read -r -- formula; do
+          if brew info --formula -- "${formula-}" |
+            grep \
+              -e 'print the names of formulae where environmental-variable modification is suggested' \
+              -e '[[:upper:]]=' \
+              >/dev/null 2>&1; then
+            printf -- '%s\n' "${formula-}"
+          fi
+        done
       ;;
     esac
     ;;
@@ -5458,15 +5466,16 @@ install() {
         +o verbose \
         +o xtrace
     } 2>/dev/null
-    brew list -1 --formula | while IFS='' read -r -- formula; do
-      if brew info --formula -- "${formula-}" |
-        grep \
-          -e 'print the names of formulae where --HEAD is available' \
-          -e '^--HEAD$' \
-          >/dev/null 2>&1; then
-        printf -- '%s\n' "${formula-}"
-      fi
-    done
+    brew list -1 --formula |
+      while IFS='' read -r -- formula; do
+        if brew info --formula -- "${formula-}" |
+          grep \
+            -e 'print the names of formulae where --HEAD is available' \
+            -e '^--HEAD$' \
+            >/dev/null 2>&1; then
+          printf -- '%s\n' "${formula-}"
+        fi
+      done
     ;;
   search)
     shift 1
@@ -5781,10 +5790,11 @@ jsonlint_r() {
     command -v -- prettier >/dev/null 2>&1 ||
     # EX_UNAVAILABLE
     return 69
-  find_json_files | while IFS='' read -r -- file; do
-    git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
-      prettier --log-level log --parser json --write -- "${file-}"
-  done
+  find_json_files |
+    while IFS='' read -r -- file; do
+      git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
+        prettier --log-level log --parser json --write -- "${file-}"
+    done
 }
 
 ## last
@@ -6541,14 +6551,15 @@ perltidy_r() {
   set \
     -o verbose \
     -o xtrace
-  find_perl_files | while IFS='' read -r -- file; do
-    git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
-      test -s "${file-}" &&
-      test ! -L "${file-}" &&
-      mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/perltidy' &&
-      cp -f -p -- "${file-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/perltidy/'"${file##*/}" &&
-      perltidy --outfile "${file-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/perltidy/'"${file##*/}"
-  done
+  find_perl_files |
+    while IFS='' read -r -- file; do
+      git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
+        test -s "${file-}" &&
+        test ! -L "${file-}" &&
+        mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/perltidy' &&
+        cp -f -p -- "${file-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/perltidy/'"${file##*/}" &&
+        perltidy --outfile "${file-}" "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/perltidy/'"${file##*/}"
+    done
   {
     set \
       +o verbose \
@@ -7124,7 +7135,8 @@ random_r() {
       -e 's/^posh://' \
       -e 's/:posh$//' \
       -e 's/:posh://' |
-    sed -e 's/:/\n/g' | while IFS='' read -r -- shell; do
+    sed -e 's/:/\n/g' |
+    while IFS='' read -r -- shell; do
       { eval " $(printf -- '%s -c \047\042%s\140t\044(Get-Random)\042\047\n' "${shell-}" "${shell-}")" ||
         eval " $(printf -- '%s -c \047printf -- \047\134\047\047%s\134t\045s\134n\047\134\047\047 "\044{RANDOM}"\047\n' "${shell-}" "${shell-}")"; } |
         sed \
@@ -7408,16 +7420,17 @@ rubocop_r() {
     command -v -- rubocop >/dev/null 2>&1 ||
     # EX_UNAVAILABLE
     return 69
-  find_ruby_files | while IFS='' read -r -- file; do
-    git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
-      rubocop \
-        --autocorrect-all \
-        --extra-details \
-        --format github \
-        --format progress \
-        -- \
-        "${file-}"
-  done
+  find_ruby_files |
+    while IFS='' read -r -- file; do
+      git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
+        rubocop \
+          --autocorrect-all \
+          --extra-details \
+          --format github \
+          --format progress \
+          -- \
+          "${file-}"
+    done
 }
 
 ## rustfmt
@@ -7861,7 +7874,8 @@ restore_shell_options() {
 
   test "${set_hyphen-}" != '' &&
     printf -- '%s\n' "${set_hyphen-}" |
-    sed -e 's/\(.\)/\1\n/g' | while IFS='' read -r -- option; do
+    sed -e 's/\(.\)/\1\n/g' |
+    while IFS='' read -r -- option; do
       { eval " set -${option-}" >/dev/null 2>&1 || true; }
     done
 

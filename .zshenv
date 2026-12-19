@@ -87,7 +87,8 @@ find -- \
   -path "${HOME%/}"'/.gnupg/*' -prune -o \
   -path "${HOME%/}"'/.ssh/*' -prune -o \
   -type d \
-  -print 2>/dev/null | while IFS='' read -r -- directory; do
+  -print 2>/dev/null |
+  while IFS='' read -r -- directory; do
     find -- "${directory-}" \
       -type f \
       -exec chmod -- 600 {} +
