@@ -5506,9 +5506,9 @@ install() {
       # if Arch fails here, try `pacman --sync -yy`
       pacman --sync -yy "${@}"
     else
-      printf -- 'unable to detect system software installer\n'
+      printf -- 'unable to detect system software installer\n' >&2
       sleep 1
-      printf -- 'aborting\n'
+      printf -- 'aborting\n' >&2
       return 1
     fi
     ;;
