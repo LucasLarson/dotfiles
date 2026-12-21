@@ -30,9 +30,9 @@ mkdir -p -- "${HOME%/}"'/.cache' &&
   touch -- "${XDG_CACHE_HOME-}"'/p10k-instant-prompt-'"${LOGNAME:-${USER:-${USERNAME-}}}"'.zsh'
 
 # `XDG_RUNTIME_DIR` has no default and requires `700` permissions
-mkdir -p -- "${TMPDIR:-/tmp}"'/xdg_runtime_dir-'"${LOGNAME:-${USER:-${USERNAME-}}}" &&
-  chmod -- 700 "${TMPDIR:-/tmp}"'/xdg_runtime_dir-'"${LOGNAME:-${USER:-${USERNAME-}}}" &&
-  export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:=${TMPDIR:-/tmp}/xdg_runtime_dir-${LOGNAME:-${USER:-${USERNAME-}}}}"
+mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/xdg_runtime_dir-'"${LOGNAME:-${USER:-${USERNAME-}}}" &&
+  chmod -- 700 "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/xdg_runtime_dir-'"${LOGNAME:-${USER:-${USERNAME-}}}" &&
+  export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:=${TMPDIR:-${TEMP:-${TMP:-/tmp}}}/xdg_runtime_dir-${LOGNAME:-${USER:-${USERNAME-}}}}"
 
 ## $CDPATH
 export CDPATH="${CDPATH:+${CDPATH-}:}${HOME%/}"

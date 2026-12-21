@@ -6763,10 +6763,10 @@ plist_r() {
         -name '*.xcuserstate' \
         ')' \
         -type f \
-        -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 && plutil -convert xml1 -o /tmp/"${1##*/}" -- "${1-}" && sed -e '\''# replace tabs with two spaces each'\'' -e '\''s/\t/  /g'\'' -e '\''# insert each indented line by two more spaces'\'' -e '\''s/^  /    /'\'' -e '\''# indent top-level <dict> elements by two spaces'\'' -e '\''s/^\(<\/\{0,1\}dict>\)/  \1/'\'' /tmp/"${1##*/}" >"${1-}"' _ {} ';'
+        -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 && plutil -convert xml1 -o "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'\''/'\''"${1##*/}" -- "${1-}" && sed -e '\''# replace tabs with two spaces each'\'' -e '\''s/\t/  /g'\'' -e '\''# insert each indented line by two more spaces'\'' -e '\''s/^  /    /'\'' -e '\''# indent top-level <dict> elements by two spaces'\'' -e '\''s/^\(<\/\{0,1\}dict>\)/  \1/'\'' "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'\''/'\''"${1##*/}" >"${1-}"' _ {} ';'
     else
       while test "${#}" -gt 0; do
-        plutil -convert xml1 -o "${TMPDIR:-/tmp}"'/'"${1##*/}" -- "${1-}" &&
+        plutil -convert xml1 -o "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/'"${1##*/}" -- "${1-}" &&
           sed \
             -e '# replace tabs with two spaces each' \
             -e 's/\t/  /g' \
@@ -6774,7 +6774,7 @@ plist_r() {
             -e 's/^  /    /' \
             -e '# indent top-level <dict> elements by two spaces' \
             -e 's/^\(<\/\{0,1\}dict>\)/  \1/' \
-            "${TMPDIR:-/tmp}"'/'"${1##*/}" >"${1-}"
+            "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/'"${1##*/}" >"${1-}"
         shift 1
       done
     fi
@@ -7816,12 +7816,12 @@ shellharden_r() {
     test -s "${file-}" &&
       test ! -L "${file-}" &&
       git ls-files --error-unmatch -- "${file-}" >/dev/null 2>&1 &&
-      shellharden --transform -- "${file-}" >"${TMPDIR:-/tmp}"'/'"${file##*/}" &&
+      shellharden --transform -- "${file-}" >"${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/'"${file##*/}" &&
       sed \
         -e 's/\([[:space:]]*\)\((*\)"\(\\\)"/\1\2'\''\3'\''/g' \
         -e '# replace two double quotes with two single quotes' \
         -e "$(printf -- 's/ \042\042/ \047\047/g')" \
-        "${TMPDIR:-/tmp}"'/'"${file##*/}" >"${file-}"
+        "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/'"${file##*/}" >"${file-}"
   done
   {
     set \
