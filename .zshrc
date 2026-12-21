@@ -141,9 +141,15 @@ if command -v -- brew >/dev/null 2>&1; then
     PATH="${HOMEBREW_PREFIX-}"'/opt/openssl/bin'"${PATH:+:${PATH-}}"
   test -d "${HOMEBREW_PREFIX-}"'/opt/openssl/share/man' &&
     MANPATH="${HOMEBREW_PREFIX-}"'/opt/openssl/share/man'"${MANPATH:+:${MANPATH-}}"
-  export LDFLAGS="${LDFLAGS:+${LDFLAGS-} }"'-L'"${HOMEBREW_PREFIX-}"'/opt/openssl/lib'
-  export CPPFLAGS="${CPPFLAGS:+${CPPFLAGS-} }"'-I'"${HOMEBREW_PREFIX-}"'/opt/openssl/include'
-  PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+${PKG_CONFIG_PATH-}:}${HOMEBREW_PREFIX-}"'/opt/openssl/lib/pkgconfig'
+  test -d "${HOMEBREW_PREFIX-}"'/opt/openssl/lib' &&
+    LDFLAGS="${LDFLAGS:+${LDFLAGS-} }"'-L'"${HOMEBREW_PREFIX-}"'/opt/openssl/lib' &&
+    export LDFLAGS
+  test -d "${HOMEBREW_PREFIX-}"'/opt/openssl/include' &&
+    CPPFLAGS="${CPPFLAGS:+${CPPFLAGS-} }"'-I'"${HOMEBREW_PREFIX-}"'/opt/openssl/include' &&
+    export CPPFLAGS
+  test -d "${HOMEBREW_PREFIX-}"'/opt/openssl/lib/pkgconfig' &&
+    PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+${PKG_CONFIG_PATH-}:}${HOMEBREW_PREFIX-}"'/opt/openssl/lib/pkgconfig' &&
+    export PKG_CONFIG_PATH
 
   # GNU sed
   test -d "${HOMEBREW_PREFIX-}"'/opt/gnu-sed/libexec/gnubin' &&
@@ -164,7 +170,8 @@ test -d "${HOME%/}"'/.cargo/bin' &&
   PATH="${HOME%/}"'/.cargo/bin'"${PATH:+:${PATH-}}"
 
 ## npm
-export NPM_PACKAGES="${HOME%/}"'/.npm-packages'
+NPM_PACKAGES="${HOME%/}"'/.npm-packages' &&
+  export NPM_PACKAGES
 test -d "${NPM_PACKAGES-}"'/bin' &&
   PATH="${PATH:+${PATH-}:}${NPM_PACKAGES-}"'/bin'
 test -d "${NPM_PACKAGES-}"'/share/man' &&
@@ -204,9 +211,9 @@ fi
 
 ## cpplint
 # `$LIBRARY_PATH` || ld: library not found for -lSystem
-if test -d '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib'; then
-  export LIBRARY_PATH='/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib'"${LIBRARY_PATH:+:${LIBRARY_PATH-}}"
-fi
+test -d '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib' &&
+  LIBRARY_PATH='/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib'"${LIBRARY_PATH:+:${LIBRARY_PATH-}}" &&
+  export LIBRARY_PATH
 
 ## Go
 test "${GOPATH-}" != '' &&
@@ -235,6 +242,7 @@ esac
 . "${HOME%/}"'/.p10k.zsh' 2>/dev/null
 
 ## shell options
-export set_hyphen="${--}" &&
+set_hyphen="${--}" &&
+  export set_hyphen &&
   set_o="$(set +o)" &&
   export set_o

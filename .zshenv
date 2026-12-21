@@ -2,79 +2,105 @@
 
 ## Dotfiles and templates
 mkdir -p -- "${HOME%/}"'/Documents/dotfiles' &&
-  export DOTFILES="${HOME%/}"'/Documents/dotfiles' &&
+  DOTFILES="${HOME%/}"'/Documents/dotfiles' &&
+  export DOTFILES &&
   mkdir -p -- "${DOTFILES-}"'/custom' &&
-  export custom="${DOTFILES-}"'/custom' &&
+  custom="${DOTFILES-}"'/custom' &&
+  export custom &&
   mkdir -p -- "${DOTFILES-}"'/../Code/Template' &&
-  export TEMPLATE="${DOTFILES-}"'/../Code/Template' &&
+  TEMPLATE="${DOTFILES-}"'/../Code/Template' &&
+  export TEMPLATE &&
   mkdir -p -- "${DOTFILES-}"'/../Code/Default' &&
-  export DEFAULT="${DOTFILES-}"'/../Code/Default'
+  DEFAULT="${DOTFILES-}"'/../Code/Default' &&
+  export DEFAULT
 
 ## XDG
 # https://specifications.freedesktop.org/basedir-spec/0.7/ar01s03.html
 mkdir -p -- "${HOME%/}"'/.local/share' &&
-  export XDG_DATA_HOME="${HOME%/}"'/.local/share'
+  XDG_DATA_HOME="${HOME%/}"'/.local/share' &&
+  export XDG_DATA_HOME
 mkdir -p -- "${HOME%/}"'/.config' &&
-  export XDG_CONFIG_HOME="${HOME%/}"'/.config'
+  XDG_CONFIG_HOME="${HOME%/}"'/.config' &&
+  export XDG_CONFIG_HOME
 mkdir -p -- "${HOME%/}"'/.local/state' &&
-  export XDG_STATE_HOME="${HOME%/}"'/.local/state'
+  XDG_STATE_HOME="${HOME%/}"'/.local/state' &&
+  export XDG_STATE_HOME
 mkdir -p -- '/usr/local/share' &&
-  export XDG_DATA_DIRS="${XDG_DATA_DIRS:+${XDG_DATA_DIRS-}:}"'/usr/local/share'
+  XDG_DATA_DIRS="${XDG_DATA_DIRS:+${XDG_DATA_DIRS-}:}"'/usr/local/share' &&
+  export XDG_DATA_DIRS
 mkdir -p -- '/usr/share' &&
   # this trailing slash is prescribed
-  export XDG_DATA_DIRS="${XDG_DATA_DIRS:+${XDG_DATA_DIRS-}:}"'/usr/share/'
+  XDG_DATA_DIRS="${XDG_DATA_DIRS:+${XDG_DATA_DIRS-}:}"'/usr/share/' &&
+  export XDG_DATA_DIRS
 mkdir -p -- '/etc/xdg' &&
-  export XDG_CONFIG_DIRS='/etc/xdg'
+  XDG_CONFIG_DIRS='/etc/xdg' &&
+  export XDG_CONFIG_DIRS
 mkdir -p -- "${HOME%/}"'/.cache' &&
-  export XDG_CACHE_HOME="${HOME%/}"'/.cache' &&
+  XDG_CACHE_HOME="${HOME%/}"'/.cache' &&
+  export XDG_CACHE_HOME &&
   touch -- "${XDG_CACHE_HOME-}"'/p10k-instant-prompt-'"${LOGNAME:-${USER:-${USERNAME-}}}"'.zsh'
 
 # `XDG_RUNTIME_DIR` has no default and requires `700` permissions
 mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/xdg_runtime_dir-'"${LOGNAME:-${USER:-${USERNAME-}}}" &&
   chmod -- 700 "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/xdg_runtime_dir-'"${LOGNAME:-${USER:-${USERNAME-}}}" &&
-  export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:=${TMPDIR:-${TEMP:-${TMP:-/tmp}}}/xdg_runtime_dir-${LOGNAME:-${USER:-${USERNAME-}}}}"
+  XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:=${TMPDIR:-${TEMP:-${TMP:-/tmp}}}/xdg_runtime_dir-${LOGNAME:-${USER:-${USERNAME-}}}}" &&
+  export XDG_RUNTIME_DIR
 
 ## $CDPATH
-export CDPATH="${CDPATH:+${CDPATH-}:}${HOME%/}"
+CDPATH="${CDPATH:+${CDPATH-}:}${HOME%/}" &&
+  export CDPATH
 
 ## Git
-export GIT_MERGE_VERBOSITY=4
+GIT_MERGE_VERBOSITY=4 &&
+  export GIT_MERGE_VERBOSITY
 
 ## GitHub
-export GITHUB_ORG="${LOGNAME:-${USER:-${USERNAME-}}}"
+GITHUB_ORG="${LOGNAME:-${USER:-${USERNAME-}}}" &&
+  export GITHUB_ORG
 
 ## GitLab
 # for `gitlab_create_repository`
-export GITLAB_USERNAME="${LOGNAME:-${USER:-${USERNAME-}}}"
+GITLAB_USERNAME="${LOGNAME:-${USER:-${USERNAME-}}}" &&
+  export GITLAB_USERNAME
 
 ## Go
-export GOPATH="${HOME%/}"'/.go'
+GOPATH="${HOME%/}"'/.go' &&
+  export GOPATH
 
 ## iCloud
 test -d "${HOME%/}"'/Library/Mobile Documents' &&
-  export ICLOUD="${HOME%/}"'/Library/Mobile Documents'
+  ICLOUD="${HOME%/}"'/Library/Mobile Documents' &&
+  export ICLOUD
 
 ## Input Field Separators
 # https://unix.stackexchange.com/a/220658
 # https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_05_03
 IFS="$(printf -- ' \t\n|')" &&
-  export IFS="${IFS%'|'}"
+  IFS="${IFS%'|'}" &&
+  export IFS
 
 ## Locale
-export LC_ALL='en_US.UTF-8'
+LANG='en_US.UTF-8' &&
+  export LANG
+LC_ALL="${LANG-}" &&
+  export LC_ALL
 
 ## PAGER
-export PAGER='less --file-size --ignore-case'
-export MANPAGER="${PAGER-}"
+PAGER='less --file-size --ignore-case' &&
+  export PAGER
+MANPAGER="${PAGER-}" &&
+  export MANPAGER
 
 ## POSIX
 # activated when set to any value (even empty)
 # https://gnu.org/s/autoconf/manual/autoconf#index-POSIXLY_005fCORRECT
-export POSIXLY_CORRECT="${POSIXLY_CORRECT:-1}"
+POSIXLY_CORRECT="${POSIXLY_CORRECT:-1}" &&
+  export POSIXLY_CORRECT
 
 ## Rust
 # https://github.com/mkrasnitski/git-power-rs/tree/2fc2906#installing
-export CARGO_HOME="${HOME%/}"'/.cargo'
+CARGO_HOME="${HOME%/}"'/.cargo' &&
+  export CARGO_HOME
 
 ## SSH, GPG
 find -- \
@@ -101,7 +127,8 @@ find -- \
       -exec chmod -- 700 {} +
   done
 # GPG
-export GPG_TTY="${TTY-}"
+GPG_TTY="${TTY-}" &&
+  export GPG_TTY
 
 ## private
 # shellcheck disable=SC1091
