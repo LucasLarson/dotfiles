@@ -44,7 +44,6 @@ export GIT_MERGE_VERBOSITY=4
 export GITHUB_ORG="${LOGNAME:-${USER:-${USERNAME-}}}"
 
 ## GitLab
-# for `gitlab_create_repository`
 export GITLAB_USERNAME="${LOGNAME:-${USER:-${USERNAME-}}}"
 
 ## Go
