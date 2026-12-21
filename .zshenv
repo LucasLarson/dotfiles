@@ -59,7 +59,6 @@ GITHUB_ORG="${LOGNAME:-${USER:-${USERNAME-}}}" &&
   export GITHUB_ORG
 
 ## GitLab
-# for `gitlab_create_repository`
 GITLAB_USERNAME="${LOGNAME:-${USER:-${USERNAME-}}}" &&
   export GITLAB_USERNAME
 
