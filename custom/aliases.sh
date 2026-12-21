@@ -470,13 +470,16 @@ clang_format() {
   while getopts 'i:s:w:' opt; do
     case "${opt-}" in
     i)
-      export IndentWidth="${OPTARG-}"
+      IndentWidth="${OPTARG-}" &&
+        export IndentWidth
       ;;
     s)
-      export SpacesBeforeTrailingComments="${OPTARG-}"
+      SpacesBeforeTrailingComments="${OPTARG-}" &&
+        export SpacesBeforeTrailingComments
       ;;
     w)
-      export ColumnLimit="${OPTARG-}"
+      ColumnLimit="${OPTARG-}" &&
+        export ColumnLimit
       ;;
     *)
       printf -- 'only \140-i <indent width>\140, \140-s <spaces before trailing comments>\140, and \140-w <number of columns>\140 are supported\n' >&2
@@ -4311,8 +4314,10 @@ git_commit_initial_commit() {
       )"
       export gdate
       git_time="$(LANG='C' LC_ALL='C' gdate -d '@'"$(($(LANG='C' LC_ALL='C' gdate -d "${1:-$(LANG='C' LC_ALL='C' gdate -- '+%Y-%m-%d')}" -- '+%s')))" -- '+%c %z')"
-      export GIT_AUTHOR_DATE="${git_time-}"
-      export GIT_COMMITTER_DATE="${git_time-}"
+      GIT_AUTHOR_DATE="${git_time-}" &&
+        export GIT_AUTHOR_DATE
+      GIT_COMMITTER_DATE="${git_time-}" &&
+        export GIT_COMMITTER_DATE
     fi
   # create empty root commit
   git commit --allow-empty --signoff --verbose --message="$(printf -- '\360\237\214\263\302\240 root commit')" &&
@@ -7838,10 +7843,12 @@ restore_shell_options() {
   {
     set_o="$(set +o)" &&
       export set_o &&
-      export set_options_long="${set_o-}" &&
+      set_options_long="${set_o-}" &&
+      export set_options_long &&
       set_hyphen="${--}" &&
       export set_hyphen &&
-      export set_options_short="${set_hyphen-}"
+      set_options_short="${set_hyphen-}" &&
+      export set_options_short
   } ||
     return "${?:-1}"
 
