@@ -507,7 +507,6 @@ clang_format() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \
@@ -737,7 +736,6 @@ cleanup() {
     -path '*/themes' -prune -o \
     -path '*/tst*' -prune -o \
     -path '*/venv' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*invalid*' -prune -o \
     -path '*vscode*' -prune -o \
@@ -909,7 +907,6 @@ cpplint_r() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \
@@ -2176,7 +2173,6 @@ find_duplicate_files() {
     -path '*/test*' -prune -o \
     -path '*/themes' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     -type f \
@@ -2279,7 +2275,6 @@ find_executable() {
     -path '*/test*' -prune -o \
     -path '*/themes' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     -type f \
@@ -2365,7 +2360,6 @@ find_html_files() {
     -path '*/.svn' -prune -o \
     -path '*/.tox' -prune -o \
     -path '*/node_modules' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \
@@ -2536,7 +2530,6 @@ find_json_files() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     '(' \
     -name '*.json' -o \
@@ -2660,7 +2653,6 @@ find_largest_files() {
     find -- . \
       -path '*/.git' -prune -o \
       -path '*/node_modules' -prune -o \
-      -path '*copilot*' -prune -o \
       ! -name '.DS_Store' \
       -type f \
       -exec ls -n -S -- {} + 2>/dev/null &
@@ -2841,7 +2833,6 @@ find_newest_files() {
       -path '*/Test*' -prune -o \
       -path '*/test*' -prune -o \
       -path '*/tst*' -prune -o \
-      -path '*copilot*' -prune -o \
       -path '*dummy*' -prune -o \
       -path '*vscode*' -prune -o \
       ! -name "$(printf -- 'Icon\015\012')" \
@@ -2884,7 +2875,6 @@ find_perl_files() {
       -path '*/test*' -prune -o \
       -path '*/tst*' -prune -o \
       -path '*/vendor' -prune -o \
-      -path '*copilot*' -prune -o \
       -path '*dummy*' -prune -o \
       -path '*vscode*' -prune -o \
       '(' \
@@ -3064,7 +3054,6 @@ find_ruby_files() {
       -path '*/test*' -prune -o \
       -path '*/tst*' -prune -o \
       -path '*/vendor' -prune -o \
-      -path '*copilot*' -prune -o \
       -path '*dummy*' -prune -o \
       -path '*vscode*' -prune -o \
       '(' \
@@ -3270,7 +3259,6 @@ find_shell_scripts() {
       -path '*/Test*' -prune -o \
       -path '*/test*' -prune -o \
       -path '*/tst*' -prune -o \
-      -path '*copilot*' -prune -o \
       -path '*dummy*' -prune -o \
       -path '*vscode*' -prune -o \
       -path '*/etc/profile' -prune -o \
@@ -3354,7 +3342,6 @@ find_text_files() {
       -path '*/Test*' -prune -o \
       -path '*/test*' -prune -o \
       -path '*/tst*' -prune -o \
-      -path '*copilot*' -prune -o \
       -path '*dummy*' -prune -o \
       -path '*vscode*' -prune -o \
       '(' \
@@ -3585,7 +3572,6 @@ flawfinder_r() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \
@@ -5049,7 +5035,6 @@ rg() {
   "$(env -i -- sh -c -- 'command -v -- rga || command -v -- rg')" \
     --glob '!**.git' \
     --glob '!**node_modules' \
-    --glob '!**copilot*' \
     --glob '!**dummy*' \
     --glob '!**vscode*' \
     --hidden \
@@ -5068,7 +5053,6 @@ rgv() {
     -v \
     --glob '!**.git' \
     --glob '!**node_modules' \
-    --glob '!**copilot*' \
     --glob '!**dummy*' \
     --glob '!**vscode*' \
     --hidden \
@@ -6172,7 +6156,6 @@ markdownlint_r() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \
@@ -7250,7 +7233,6 @@ rename_sanitize() {
     ! -path '*/Test*' \
     ! -path '*/test*' \
     ! -path '*/tst*' \
-    ! -path '*copilot*' \
     ! -path '*dummy*' \
     ! -path '*vscode*' \
     ! -name '*.icloud' \
@@ -7290,7 +7272,6 @@ rename_r() {
       ! -path '*/Test*' \
       ! -path '*/test*' \
       ! -path '*/tst*' \
-      ! -path '*copilot*' \
       ! -path '*dummy*' \
       ! -path '*vscode*' \
       -exec rename \
@@ -7311,7 +7292,6 @@ rename_r() {
       ! -path '*/Test*' \
       ! -path '*/test*' \
       ! -path '*/tst*' \
-      ! -path '*copilot*' \
       ! -path '*dummy*' \
       ! -path '*vscode*' \
       -type f \
@@ -7788,7 +7768,6 @@ shellcheck_markdown() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \
@@ -8314,7 +8293,6 @@ stylelint_r() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \
@@ -8500,7 +8478,6 @@ textlint_r() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \
@@ -9039,7 +9016,6 @@ yamllint_r() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \
@@ -9091,7 +9067,6 @@ yaml_prettier_r() {
     -path '*/Test*' -prune -o \
     -path '*/test*' -prune -o \
     -path '*/tst*' -prune -o \
-    -path '*copilot*' -prune -o \
     -path '*dummy*' -prune -o \
     -path '*vscode*' -prune -o \
     '(' \

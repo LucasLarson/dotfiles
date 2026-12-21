@@ -43,7 +43,6 @@ jobs:
             -path '*/Test*' -prune -o \
             -path '*/test*' -prune -o \
             -path '*/tst*' -prune -o \
-            -path '*copilot*' -prune -o \
             -path '*dummy*' -prune -o \
             -path '*vscode*' -prune -o \
             '(' \
