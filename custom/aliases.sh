@@ -8592,10 +8592,16 @@ trash_developer() {
   test -d "${HOME%/}"'/Library/Caches/org.carthage.CarthageKit/DerivedData' &&
     mv -f -- "${HOME%/}"'/Library/Caches/org.carthage.CarthageKit/DerivedData' "${1-}"'/Carthage-'"${2-}"
   test -d "${HOME%/}"'/Library/Caches/Homebrew/downloads' &&
-    mv -f -- "${HOME%/}"'/Library/Caches/Homebrew/downloads' "${1-}"'/Homebrew-'"${2-}"
+    mkdir -p -- "${1-}"'/Homebrew-'"${2-}" &&
+    target="${1-}"'/Homebrew-'"${2-}" find -- "${HOME%/}"'/Library/Caches/Homebrew/downloads' \
+      -type f \
+      -atime +30 \
+      -exec sh -x -c -- 'for file in "${@}"; do
+  mv -f -- "${file-}" "${target-}"
+done' _ {} +
   command -v -- brew >/dev/null 2>&1 && {
     brew autoremove --verbose
-    brew cleanup --prune=all --verbose
+    brew cleanup --prune=30 --verbose
   }
   command -v -- gem >/dev/null 2>&1 &&
     gem cleanup --verbose
