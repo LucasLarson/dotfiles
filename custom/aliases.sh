@@ -8292,6 +8292,14 @@ temperature() {
     awk -- '/CPU die temperature/ {printf "%.3f\342\200\257\302\260F\n", $4 * 9 / 5 + 32; exit}'
 }
 
+# `[[ -v foo ]]` for POSIX `sh`
+test_v() {
+  test "${#}" -eq 1 ||
+    return 2
+  # https://git.sr.ht/~q3cpma/scripts/tree/2e58c083c82/item/util.sh#L34-38
+  eval " test \"\${${1-}+x}\" != ''"
+}
+
 textlint_r() {
   {
     command -v -- npm >/dev/null 2>&1 &&
