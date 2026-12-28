@@ -8958,19 +8958,19 @@ zshabbr() {
   command -v -- shfmt >/dev/null 2>&1 &&
     command -v -- abbr >/dev/null 2>&1 ||
     return 69
+  if test -s "${ABBR_USER_ABBREVIATIONS_FILE-}"; then
+    set -- "${ABBR_USER_ABBREVIATIONS_FILE-}"
+  elif test -s "${XDG_CONFIG_HOME:-${HOME%/}/.config}"'/zsh-abbr/user-abbreviations'; then
+    set -- "${XDG_CONFIG_HOME:-${HOME%/}/.config}"'/zsh-abbr/user-abbreviations'
+  elif test -s "${XDG_CONFIG_HOME:-${HOME%/}/.config}"'/zsh/abbreviations'; then
+    set -- "${XDG_CONFIG_HOME:-${HOME%/}/.config}"'/zsh/abbreviations'
+  else
+    return 66
+  fi
   set \
     -o noglob \
     -o verbose \
     -o xtrace
-  if test -s "${ABBR_USER_ABBREVIATIONS_FILE-}"; then
-    set -- "${ABBR_USER_ABBREVIATIONS_FILE-}"
-  elif test -s "${XDG_CONFIG_HOME-}"'/zsh-abbr/user-abbreviations'; then
-    set -- "${XDG_CONFIG_HOME-}"'/zsh-abbr/user-abbreviations'
-  elif test -s "${XDG_CONFIG_HOME-}"'/zsh/abbreviations'; then
-    set -- "${XDG_CONFIG_HOME-}"'/zsh/abbreviations'
-  else
-    return 66
-  fi
   "${EDITOR:-vi}" -- "${1-}" &&
     shfmt --indent 2 --language-dialect bash --simplify --write -- "${1-}" &&
     abbr load
