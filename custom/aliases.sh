@@ -309,7 +309,7 @@ cargo_list() {
 # this includes `command` otherwise
 # `bat` appears unprepared to accept filenames as arguments
 alias bat >/dev/null 2>&1 &&
-  unalias -- bat
+  unalias bat
 command -v -- bat >/dev/null 2>&1 &&
   alias \
     bat='bat --decorations=never --paging=never' \
@@ -1143,7 +1143,7 @@ date_s() {
 
 # define
 alias d >/dev/null 2>&1 &&
-  unalias -- d
+  unalias d
 command -v -- _which >/dev/null 2>&1 &&
   compdef -- define='which' >/dev/null 2>&1 &&
   compdef -- d='define' >/dev/null 2>&1
@@ -1258,7 +1258,7 @@ END {
 alias d='define'
 
 alias diff >/dev/null 2>&1 &&
-  unalias -- diff
+  unalias diff
 alias diff='git -c core.quotePath=false diff --color-words --no-index'
 diffy() {
   test "${#}" -eq 2 ||
@@ -3738,7 +3738,7 @@ gif_webp_r() {
 
 # Git
 alias g >/dev/null 2>&1 &&
-  unalias -- g
+  unalias g
 # https://github.com/zph/dotfiles/blob/735c49534e/home/dot_zsh.d/git.zsh
 command -v -- _git >/dev/null 2>&1 &&
   compdef -- g='git' >/dev/null 2>&1 &&
@@ -4062,7 +4062,7 @@ git_config_file_locations() {
 }
 
 alias gdb >/dev/null 2>&1 &&
-  unalias -- gdb
+  unalias gdb
 gdb() {
   (
     set \
@@ -4083,7 +4083,7 @@ gdb() {
 }
 
 alias gd >/dev/null 2>&1 &&
-  unalias -- gd
+  unalias gd
 gd() {
   if test "$(git diff --shortstat "${@}" 2>/dev/null)" != ''; then
     git -c core.quotePath=false diff --color-words --word-diff "${@}"
@@ -4092,7 +4092,7 @@ gd() {
   fi
 }
 alias gds >/dev/null 2>&1 &&
-  unalias -- gds
+  unalias gds
 gds() {
   if test "$(git diff --cached --shortstat "${@}" 2>/dev/null)" != ''; then
     git -c core.quotePath=false diff --cached --color-words --word-diff "${@}"
@@ -4291,7 +4291,7 @@ alias \
 
 # git ls
 alias gls >/dev/null 2>&1 &&
-  unalias -- gls
+  unalias gls
 gls() {
   {
     if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -4376,7 +4376,7 @@ git_mailmap() {
 
 # git merge
 alias gm >/dev/null 2>&1 &&
-  unalias -- gm
+  unalias gm
 # https://github.com/alexsanford/config/blob/1f917be788/zsh_aliases#L46
 gm() {
   # https://news.ycombinator.com/item?id=5512864
@@ -4553,7 +4553,7 @@ alias \
 
 # git rm
 alias grm >/dev/null 2>&1 &&
-  unalias -- grm
+  unalias grm
 alias grm='rm'
 git_rm_r() {
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
@@ -5768,9 +5768,9 @@ alias \
 
 # list files
 alias ld >/dev/null 2>&1 &&
-  unalias -- ld
+  unalias ld
 alias l >/dev/null 2>&1 &&
-  unalias -- l
+  unalias l
 if eza --color=auto >/dev/null 2>&1; then
   alias \
     l='eza --all --bytes --classify --color=auto --color-scale=all --icons --long --no-permissions --no-user --octal-permissions --time-style=long-iso' \
@@ -8254,7 +8254,7 @@ take() {
   done
 }
 alias md >/dev/null 2>&1 &&
-  unalias -- md
+  unalias md
 alias md='mkdir -p'
 
 tdt() {
