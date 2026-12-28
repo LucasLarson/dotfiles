@@ -35,7 +35,6 @@ aliases() {
 ## Adobe Acrobat
 acrobat() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     test -s "${file-}" &&
@@ -64,10 +63,8 @@ acrobat() {
 
 awk_pretty() {
   command -v -- gawk >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -ne 0 ||
-    # EX_USAGE
     return 64
   gawk \
     --no-optimize \
@@ -97,11 +94,9 @@ awk_pretty() {
 
 base_to_base() {
   command -v -- bc >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 &&
     test "${#}" -lt 4 ||
-    # EX_USAGE
     return 64
   # https://stackoverflow.com/a/13280173
   printf -- 'ibase=%s; obase=%s; %s\n' "${2:-10}" "${3:-10}" "$(
@@ -143,7 +138,6 @@ alias dec2bin='decimal_to_binary'
 
 basename_r() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     printf -- '%s\n' "${file##*/}"
@@ -152,10 +146,8 @@ basename_r() {
 
 bash_pretty() {
   command -v -- bash >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -217,10 +209,8 @@ bash_pretty_overwrite() {
 
 bitly() {
   test "${BITLY_TOKEN-}" != '' ||
-    # EX_CONFIG
     return 78
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for link in "${@}"; do
     curl \
@@ -239,7 +229,6 @@ bitly() {
 
 black_r() {
   command -v -- black >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   # https://github.com/psf/black/blob/b1d0601016/src/black/const.py
   find -- . \
@@ -259,7 +248,6 @@ done' _ {} +
 ## braces
 braces() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noglob \
@@ -380,10 +368,8 @@ cdp() {
 cdx_to_csv() {
   # https://web.archive.org/cdx/search/cdx?output=json&url=example.com/*
   command -v -- jq >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -438,10 +424,8 @@ checkbashisms_r() {
 
 clang_r() {
   command -v -- "${CC:-c99}" >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   # https://news.ycombinator.com/item?id=35758898
   "${CC:-c99}" \
@@ -462,7 +446,6 @@ clang_r() {
 clang_format() {
 
   clang-format --version >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
 
   # permit arguments in any order
@@ -651,7 +634,6 @@ cleanup() {
   elif mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/.Trash' 2>/dev/null; then
     target="${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/.Trash'
   else
-    # EX_CANTCREAT
     return 73
   fi
   export target
@@ -674,7 +656,6 @@ cleanup() {
       printf -- '\342\233\224\357\270\217 aborting: refusing to run from a macOS standard directory\n' >&2
       printf -- '\n\n' >&2
       set +o verbose
-      # EX_NOPERM
       return 77
       ;;
     *)
@@ -869,10 +850,8 @@ EOF
 # codesign
 codesign_r() {
   command -v -- xcrun >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   xcrun --run -- codesign \
     --deep \
@@ -1026,7 +1005,6 @@ cy() {
   test -d "${DOTFILES-}" ||
     test -d "${TEMPLATE-}" ||
     test -d "${_GITHUB-}" ||
-    # EX_CONFIG
     return 78
 
   target="$(
@@ -1284,7 +1262,6 @@ alias diff >/dev/null 2>&1 &&
 alias diff='git -c core.quotePath=false diff --color-words --no-index'
 diffy() {
   test "${#}" -eq 2 ||
-    # EX_USAGE
     return 64
   diff \
     --side-by-side \
@@ -1347,10 +1324,8 @@ dimensions() {
   # even for SVGs
   # requires Exiftool
   command -v -- exiftool >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     test -s "${file-}" &&
@@ -1371,7 +1346,6 @@ dimensions() {
 
 dirname_r() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     printf -- '%s\n' "${file%/*}"
@@ -1381,10 +1355,8 @@ dirname_r() {
 docker_r() {
   # run things like `docker_r --alpine` and `docker_r --ubuntu`
   command -v -- docker >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o verbose \
@@ -1418,7 +1390,6 @@ docker_r() {
 
 domain_name_from_url() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for url in "${@}"; do
     printf -- '%s\n' "${url-}" |
@@ -1478,7 +1449,6 @@ END {
 
 dotfiles_not_found() {
   test "${DOTFILES-}" != '' ||
-    # EX_CONFIG
     return 78
   find -- "${DOTFILES-}" \
     -path "${DOTFILES-}"'/*/*' -prune -o \
@@ -1546,10 +1516,8 @@ eo_from() {
   # Xx is convert to x
   # https://github.com/Aeredren/txt2eo/blob/47c4e3a5ec/txt2eo
   command -v -- ed >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -1590,10 +1558,8 @@ eo_to() {
   # Xx is convert to x
   # https://github.com/Aeredren/txt2eo/blob/47c4e3a5ec/txt2eo
   command -v -- ed >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -1735,7 +1701,6 @@ exponent() {
   # base ^ exponent
   # defaults to $1¹ or 0¹
   command -v -- bc >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   printf -- '%f ^ %d\n' "${1:-0}" "${2:-1}" |
     bc -l |
@@ -1762,10 +1727,8 @@ alias \
 
 factorial() {
   test "${#}" -eq 1 ||
-    # EX_USAGE
     return 64
   printf -- '%s\n' "${1-}" | grep -E -e '^[[:digit:]]+$' >/dev/null 2>&1 ||
-    # EX_USAGE
     return 64
   set -- 1 "${1-}" &&
     while test "${2-}" -gt 0; do
@@ -1776,7 +1739,6 @@ factorial() {
 
 filename_extension() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     printf -- '%s\n' "${file##*.}"
@@ -1785,7 +1747,6 @@ filename_extension() {
 
 filename_without_extension() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     # https://stackoverflow.com/a/12152997
@@ -1819,7 +1780,6 @@ filename_underscores_to_spaces() {
 file_closes_with_newline() {
   while test "${#}" -gt 0; do
     test -f "${1-}" ||
-      # EX_USAGE
       return 64
     find -- "${1-}" \
       -exec sh -c -- 'test "$(tail -c 1 -- "${1-}" | wc -l)" -ne 0 || printf -- '\''%s does not close with a newline\n'\'' "${1-}" >&2' _ {} ';'
@@ -1834,7 +1794,6 @@ alias \
 file_has_trailing_whitespace() {
   while test "${#}" -gt 0; do
     test -f "${1-}" ||
-      # EX_USAGE
       return 64
     find -- "${1-}" \
       -exec sh -c -- 'test "$(sed -e '\''s/[[:space:]]*$//'\'' <"${1-}" | wc -l)" -eq "$(sed -e '\''s/[[:space:]]*$//'\'' <"${1-}" | wc -l)" || printf -- '\''%s has trailing whitespace\n'\'' "${1-}" >&2' _ {} ';'
@@ -2115,7 +2074,6 @@ find_dot_files() {
   case "${1-}" in
   -d | --delete)
     git rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
-      # EX_NOPERM
       return 77
     find -- . \
       -path '*/.git' -prune -o \
@@ -2208,7 +2166,6 @@ alias fdf='find_duplicate_files'
 
 find_duplicate_images() {
   command -v -- findimagedupes >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   findimagedupes \
     --quiet \
@@ -2494,7 +2451,6 @@ alias fif='find_image_files'
 find_images_with_incorrect_filename_extensions() {
   # 2>/dev/null until `find_image_files` removes post-completion helpful hint
   command -v -- find_image_files >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   find_image_files 2>/dev/null |
     while IFS='' read -r -- file; do
@@ -3548,7 +3504,6 @@ first_character() {
 
 fish_r() {
   command -v -- fish_indent >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   PS4=' ' find -- . \
     -name '*.fish' \
@@ -3561,7 +3516,6 @@ done' _ {} +
 
 flawfinder_r() {
   command -v -- flawfinder >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   find -- . \
     -path '*/.git' -prune -o \
@@ -3731,7 +3685,6 @@ alias italic='font_italic'
 ## GIF
 to_gif() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -3757,7 +3710,6 @@ to_gif() {
 }
 gif_webp_r() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -4219,7 +4171,6 @@ alias \
 
 git_find_deleted_string() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   # https://stackoverflow.com/a/12591569
   git log --cc -S"${1-}" "${2:-.}"
@@ -4391,7 +4342,6 @@ alias \
   glod='git log --all --decorate --graph --oneline --format='\''%C(yellow bold)%h%Creset%C(auto)%d%Creset %s %Cgreen%ad%Creset'\'' --date=short'
 glof() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     # follow files even in other directories
@@ -4822,7 +4772,6 @@ alias gsu='git_submodule_update'
 
 git_file_is_inside_submodule() {
   test "${#}" -eq 1 ||
-    # EX_USAGE
     return 64
   case "$(
     # argument may be:
@@ -4949,7 +4898,6 @@ github_search() {
 
 gofmt_r() {
   command -v -- gofumpt >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   set \
     -o verbose \
@@ -5026,7 +4974,6 @@ ggr() {
 
 rg() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   env -i -- sh -c -- 'command -v -- rga || command -v -- rg' >/dev/null 2>&1 || {
     find -- . \
@@ -5048,7 +4995,6 @@ rg() {
 }
 rgv() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   env -i -- sh -c -- 'command -v -- rga || command -v -- rg' >/dev/null 2>&1 || {
     grep -E -v "${@}"
@@ -5083,7 +5029,6 @@ hash_abbreviate() {
   # abbreviate commit hash and copy to clipboard
   # usage: hash_abbreviate [-l <length>] <hash> [<hash> ...]
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   while getopts 'l:' opt; do
     case "${opt-}" in
@@ -5119,14 +5064,11 @@ hashlookup() {
       command -v -- sha1sum >/dev/null 2>&1 ||
         command -v -- shasum >/dev/null 2>&1
     } ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     test -f "${file-}" ||
-      # EX_NOINPUT
       return 66
     curl \
       --header 'Accept: application/json' \
@@ -5162,20 +5104,16 @@ alias \
   h3='head -n 3'
 head_c() {
   test "$((${1-} + 0))" -eq "${1-}" ||
-    # EX_DATAERR
     return 65
   dd bs=1 count="${1-}" <"${2-}" 2>/dev/null ||
     test -f "${2-}" ||
-    # EX_NOINPUT
     return 66
 }
 
 headers() {
   command -v -- curl >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for host in "${@}"; do
     # https://github.com/wincent/wincent/commit/fb6c4e8713
@@ -5221,10 +5159,8 @@ hw() {
 
 htail() {
   test "${HISTFILE-}" != '' ||
-    # EX_CONFIG
     return 78
   test -s "${HISTFILE-}" ||
-    # EX_NOINPUT
     return 66
   tail -n "$((${LINES:-"$(
     tput -- lines 2>/dev/null ||
@@ -5234,13 +5170,10 @@ htail() {
 hundo() {
   ## remove the last entry from `$HISTFILE`
   command -v -- ed >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${HISTFILE-}" != '' ||
-    # EX_CONFIG
     return 78
   test -s "${HISTFILE-}" ||
-    # EX_NOINPUT
     return 66
   # create a temporary location for the file
   mkdir -p -- "${XDG_DATA_HOME:-${HOME%/}/.local/share}"'/Trash' &&
@@ -5281,10 +5214,8 @@ EOF
 icns_to_png() {
   command -v -- sips >/dev/null 2>&1 ||
     command -v -- icns2png >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -5315,7 +5246,6 @@ icns_to_png() {
             "${file-}" 2>/dev/null
         ;;
       *)
-        # EX_DATAERR
         return 65
         ;;
       esac
@@ -5520,7 +5450,6 @@ install() {
 alias i='install'
 brewsearch() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   while test "${#}" -ne 0; do
     brew search --formula --verbose "${1-}"
@@ -5541,10 +5470,8 @@ image_color_count() {
   # print the number of unique colors found in the image
   # usage: image_color_count image.jpg
   command -v -- magick >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     case "${file-}" in
@@ -5567,10 +5494,8 @@ image_color_count() {
 
 image_color_frequency() {
   command -v -- magick >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     case "${file-}" in
@@ -5595,10 +5520,8 @@ image_color_list() {
   # print the number of unique colors found in the image
   # usage: image_color_count image.jpg
   command -v -- magick >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     case "${file-}" in
@@ -5631,7 +5554,6 @@ image_get_pixel() {
 
 ip() {
   test "${IPINFO_TOKEN-}" != '' ||
-    # EX_CONFIG
     return 78
   # https://web.archive.org/web/2022/news.ycombinator.com/item?id=29848744
   set -- 'https://ipinfo.io/'"${1-}"'?token='"${IPINFO_TOKEN-}"
@@ -5657,7 +5579,6 @@ ip() {
 
 javascript_prettier_r() {
   command -v -- prettier >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   find -- . \
     -path '*/.git' -prune -o \
@@ -5707,10 +5628,8 @@ alias standard_r='javascript_prettier_r'
 ## JPEG
 to_jpg() {
   command -v -- magick >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -5736,10 +5655,8 @@ to_jpg() {
 
 guetzli_r() {
   command -v -- guetzli >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -5760,7 +5677,6 @@ guetzli_r() {
           "${file%.*}"'-guetzli.jpg'
         ;;
       *)
-        # EX_DATAERR
         return 65
         ;;
       esac
@@ -5777,7 +5693,6 @@ guetzli_r() {
 jsonlint_r() {
   command -v -- find_json_files >/dev/null 2>&1 &&
     command -v -- prettier >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   find_json_files |
     while IFS='' read -r -- file; do
@@ -5797,7 +5712,6 @@ last_argument() {
 }
 last_word() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   while test "${#}" -gt 0; do
     printf -- '%s\n' "${1##* }"
@@ -5825,7 +5739,6 @@ breakdown() {
       command -v -- linguist
   )"
   test "${utility-}" = '' &&
-    # EX_UNAVAILABLE
     return 69
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
     return "${?:-1}"
@@ -5886,7 +5799,6 @@ fi
 list_functions() {
   # print the names of functions found in a shell script file
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     sed \
@@ -5937,10 +5849,8 @@ lso() {
 ## M4A
 to_m4a() {
   command -v -- ffmpeg >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -5968,10 +5878,8 @@ to_m4a() {
 ## any audio to MP3
 to_mp3() {
   command -v -- ffmpeg >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -6001,10 +5909,8 @@ to_mp3() {
 
 to_mp4() {
   command -v -- ffmpeg >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -6033,10 +5939,8 @@ to_mp4() {
 ## mackup
 mu() {
   command -v -- mackup >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${DOTFILES-}" != '' ||
-    # EX_CONFIG
     return 78
   CDPATH='.' cd "${DOTFILES-}" >/dev/null 2>&1 ||
     return 1
@@ -6058,7 +5962,6 @@ mu() {
 # dotfiles
 dot() {
   test "${DOTFILES-}" != '' ||
-    # EX_CONFIG
     return 78
   CDPATH='.' cd "${DOTFILES-}" >/dev/null 2>&1 ||
     return 1
@@ -6075,7 +5978,6 @@ alias \
 # Maestral
 ms() {
   command -v -- maestral >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   maestral status |
     sed \
@@ -6087,7 +5989,6 @@ ms() {
 # batman
 man() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   if command -v -- batman >/dev/null 2>&1; then
     batman "${@}"
@@ -6103,14 +6004,11 @@ command -v -- _man >/dev/null 2>&1 &&
 man_pdf() {
   command -v -- /System/Applications/Preview.app/Contents/MacOS/Preview >/dev/null 2>&1 ||
     command -v -- /Applications/Preview.app/Contents/MacOS/Preview >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   command -v -- ps2pdf >/dev/null 2>&1 ||
     command -v -- mandoc >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -6145,7 +6043,6 @@ command -v -- _man >/dev/null 2>&1 &&
 
 markdownlint_r() {
   command -v -- markdownlint >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   set \
     -o verbose \
@@ -6302,7 +6199,6 @@ non_ascii_filenames() {
 nslookup_r() {
   # repeated nameserver lookup like itools.com/internet of olden times
   command -v -- nslookup >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   while test "${#}" -gt 0; do
     output="$(nslookup "${1-}" 2>&1)"
@@ -6344,10 +6240,8 @@ odb() {
 
 ocr() {
   command -v -- ocrmypdf >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   #
   # TODO! make this work on all PDFs in folder if no argument is provided
@@ -6379,10 +6273,8 @@ ocr() {
 }
 ocr_eo() {
   command -v -- ocrmypdf >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     test -s "${file-}" &&
@@ -6469,7 +6361,6 @@ command -v -- xdg-open >/dev/null 2>&1 ||
 ## pax
 unpax() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   while test "${#}" -gt 0; do
     uncompress -f -v -- "${1-}" &&
@@ -6495,10 +6386,8 @@ pdf_images() {
   ## extract images from a PDF
   # requires `pdfimages` from `poppler`
   command -v -- pdfimages >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -6534,7 +6423,6 @@ pdf_images() {
 perltidy_r() {
   command -v -- find_perl_files >/dev/null 2>&1 &&
     command -v -- perltidy >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   set \
     -o verbose \
@@ -6684,10 +6572,8 @@ pledit() {
   # Copyright 2017, Joe Block <jpb@unixorn.net>
   # https://github.com/unixorn/tumult.plugin.zsh/blob/2f83fb8287/bin/pledit
   command -v -- plutil >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     test -s "${file-}" &&
@@ -6703,7 +6589,6 @@ pledit() {
 # .plist
 plist_r() {
   command -v -- plutil >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   set \
     -o verbose \
@@ -6713,7 +6598,6 @@ plist_r() {
     printf -- 'permission error\n' >&2
     printf -- 'do not run command \140plist_r\140 ' >&2
     printf -- 'from directory \140%s/\140\n' "${PWD##*/}" >&2
-    # EX_NOPERM
     return 77
     ;;
   *)
@@ -6800,10 +6684,8 @@ command -v -- /usr/libexec/PlistBuddy >/dev/null 2>&1 &&
 ## PNG
 to_png() {
   command -v -- magick >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -6838,10 +6720,8 @@ to_png() {
 # AdvPNG (AdvanceCOMP)
 advpng_r() {
   command -v -- advpng >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -6873,10 +6753,8 @@ advpng_r() {
 # OptiPNG
 optipng_r() {
   command -v -- optipng >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -6916,10 +6794,8 @@ optipng_r() {
 # OxiPNG
 oxipng_r() {
   command -v -- oxipng >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -6954,10 +6830,8 @@ oxipng_r() {
 # pngcrush
 pngcrush_r() {
   command -v -- pngcrush >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -6994,10 +6868,8 @@ pngcrush_r() {
 
 pngout_r() {
   command -v -- pngout >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -7035,10 +6907,8 @@ alias '?'='question_mark'
 # QuickLook
 ql() {
   command -v -- qlmanage >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   case "${1-}" in
   -r)
@@ -7154,7 +7024,6 @@ random_string() {
   elif test -c /dev/random; then
     set -- "${1:-10}" /dev/random
   else
-    # EX_OSFILE
     return 72
   fi
   # print all non-space ASCII characters
@@ -7166,10 +7035,8 @@ random_string() {
 
 rbenv_update_r() {
   command -v -- rbenv >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test -d "$(rbenv prefix 2>/dev/null)" ||
-    # EX_NOINPUT
     return 66
   set \
     -o verbose \
@@ -7213,7 +7080,6 @@ rename_sanitize() {
   # -l: rename using lowercase
   # -n: dry run
   command -v -- rename >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   while getopts 'ln' opt; do
     case "${opt-}" in
@@ -7263,7 +7129,6 @@ rename_sanitize() {
 }
 rename_r() {
   command -v -- rename >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   case "${#}" in
   2)
@@ -7321,10 +7186,8 @@ rename_r() {
 
 rename_with_dimensions() {
   command -v -- exiftool >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -7356,7 +7219,6 @@ rename_with_dimensions() {
 rpm_extract() {
   command -v -- rpm2cpio >/dev/null 2>&1 &&
     command -v -- cpio >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   find -- . \
     -path '*/.git' -prune -o \
@@ -7371,7 +7233,6 @@ rpm_extract() {
 
 rsync_r() {
   command -v -- rsync >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   case "${1-}" in
   c | k | o)
@@ -7387,7 +7248,6 @@ rsync_r() {
     target='ll@tty.sdf.org:/sdf/arpa/gm/l/ll/.local/share/Trash/'"${2##*/}"
     ;;
   *)
-    # EX_USAGE
     return 64
     ;;
   esac
@@ -7403,7 +7263,6 @@ rsync_r() {
 rubocop_r() {
   command -v -- find_ruby_files >/dev/null 2>&1 &&
     command -v -- rubocop >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   find_ruby_files |
     while IFS='' read -r -- file; do
@@ -7421,7 +7280,6 @@ rubocop_r() {
 ## rustfmt
 rustfmt_r() {
   command -v -- rustfmt >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   set \
     -o verbose \
@@ -7445,12 +7303,10 @@ sc() {
     --) shift 1 && continue ;;
     -h* | --help)
       printf -- 'Usage: sc [--] [file ...]\n' >&2
-      # EX_OK
       return 0
       ;;
     *)
       test -f "${file-}" ||
-        # EX_NOINPUT
         return 66
       printf -- '%s\n' "${SHELLS-}" |
         sed \
@@ -7545,10 +7401,8 @@ sca() {
 
 scour_r() {
   command -v -- scour >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -7607,7 +7461,6 @@ fi
 
 sed_help() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   # @mislav and @arp242
   # https://github.com/arp242/dotfiles/blob/9ade674954/local/script/tz
@@ -7621,7 +7474,6 @@ sed_help() {
 
 sed_pretty() {
   command -v -- gsed >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   printf -- '\n' |
     gsed \
@@ -7762,7 +7614,6 @@ shellcheck_markdown() {
   # SC2123: allow `$PATH` modification
   # SC2312: allow masking return values
   command -v -- shellcheck >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   find -- . \
     -path '*/.git' -prune -o \
@@ -7808,10 +7659,8 @@ shellcheck_markdown() {
 
 shellharden_r() {
   command -v -- shellharden >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noglob \
@@ -7872,10 +7721,8 @@ alias shell_options_restore='restore_shell_options'
 
 shf() {
   command -v -- shfmt >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -7900,7 +7747,6 @@ shf() {
 shfmt_r() {
   command -v -- find_shell_scripts >/dev/null 2>&1 &&
     command -v -- shfmt >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   set -o xtrace
   find_shell_scripts |
@@ -7958,10 +7804,8 @@ shfmt_r() {
 }
 shfmt_r_() {
   command -v -- shfmt >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set -o xtrace
   for file in "${@}"; do
@@ -7984,10 +7828,8 @@ shfmt_r_() {
 }
 shfmt_r_r_() {
   command -v -- shfmt >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set -o xtrace
   for file in "${@}"; do
@@ -8009,10 +7851,8 @@ shfmt_r_r_() {
 }
 shfmt_r_r_r() {
   command -v -- shfmt >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set -o xtrace
   for file in "${@}"; do
@@ -8041,12 +7881,10 @@ shlvl() {
 # shred
 shred_r() {
   command -v -- shred >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 || {
     # let `shred` provide the error message
     shred >&2
-    # EX_USAGE
     return 64
   }
   for file in "${@}"; do
@@ -8184,10 +8022,8 @@ sk() {
 
 subdomains() {
   command -v -- curl >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -eq 1 ||
-    # EX_USAGE
     return 64
   curl \
     --fail \
@@ -8227,7 +8063,6 @@ alias sudo='sudo '
 string_length() {
   # https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_06_02
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for string in "${@}"; do
     printf -- '%d\n' "${#string}"
@@ -8269,7 +8104,6 @@ stylelint_r() {
     test -d "$(npm config --location=global -- get prefix)" &&
     test -d "$(npm config --location=global -- get prefix)"'/lib/node_modules/stylelint-config-standard' &&
     test -d "$(npm config --location=global -- get prefix)"'/lib/node_modules/stylelint-config-recommended' ||
-    # EX_UNAVAILABLE
     return 69
   set -- "$(
     find -L -- \
@@ -8285,7 +8119,6 @@ stylelint_r() {
       sed -e '1 q'
   )" &&
     test -s "${1-}" ||
-    # EX_CONFIG
     return 78
   set \
     -o verbose \
@@ -8320,7 +8153,6 @@ done' _ {} +
 
 swiftlint_r() {
   command -v -- swiftlint >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   find -- . \
     -path '*/.git' -prune -o \
@@ -8338,7 +8170,6 @@ done' _ {} +
 
 tabs_to_spaces() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     # apply to any file, except for
@@ -8358,10 +8189,8 @@ tabs_to_spaces() {
 
 tabs_to_spaces_ed() {
   command -v -- ed >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -8455,7 +8284,6 @@ alias tet='tdt --evil'
 # temperature: return the CPU temperature in degrees Fahrenheit
 temperature() {
   command -v -- powermetrics >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   {
     sudo -- powermetrics --samplers smc &
@@ -8471,7 +8299,6 @@ textlint_r() {
       test -d "$(npm config --location=global -- get prefix)" &&
       test -d "$(npm config --location=global -- get prefix)"'/lib/node_modules/textlint-rule-terminology'
   } ||
-    # EX_UNAVAILABLE
     return 69
   set -o xtrace
   # find all Markdown text files, then run `textlint` on them
@@ -8549,7 +8376,6 @@ done' _ {} +
 
 transfer() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for file in "${@}"; do
     test -s "${file-}" &&
@@ -8579,7 +8405,6 @@ trash_developer() {
   elif mkdir -p -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/.Trash' 2>/dev/null; then
     set -- "${TMPDIR:-${TEMP:-${TMP:-/tmp}}}"'/.Trash'
   else
-    # EX_CANTCREAT
     return 73
   fi
   set -- "${1-}" "$(LANG='C' LC_ALL='C' date -- '+%Y%m%d%H%M%S')"
@@ -8639,13 +8464,11 @@ update_changelog() {
   command -v -- gem >/dev/null 2>&1 &&
     command -v -- github_changelog_generator >/dev/null 2>&1 &&
     command -v -- markdownlint >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${CHANGELOG_GITHUB_TOKEN-}" != '' ||
     test "${GITHUB_API_TOKEN-}" != '' ||
     test "${GITHUB_OAUTH_TOKEN-}" != '' ||
     test "${GITHUB_TOKEN-}" != '' ||
-    # EX_CONFIG
     return 78
   # find one existing changelog once
   file="$(
@@ -8762,7 +8585,6 @@ alias unixdate_set='unixtime_set'
 
 url_to_filename() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   printf -- '%s\n' "${*-}" |
     sed \
@@ -8803,7 +8625,6 @@ url_to_filename() {
 
 variable_value() {
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   for possible_variable in "${@}"; do
     eval " test \"\${${possible_variable-}+x}\" != ''" &&
@@ -8835,13 +8656,10 @@ command -v -- _code >/dev/null 2>&1 &&
 
 wayback_r() {
   command -v -- gem >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   command -v -- wayback_machine_downloader >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -eq 1 ||
-    # EX_USAGE
     return 64
   set \
     -o verbose \
@@ -8856,10 +8674,8 @@ wayback_r() {
 
 webp_r() {
   command -v -- cwebp >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   set \
     -o noclobber \
@@ -8897,10 +8713,8 @@ webp_r() {
 # wget
 wget_download() {
   command -v -- wget >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -eq 1 ||
-    # EX_USAGE
     return 64
   set -- "$(
     printf -- '%s\n' "${1-}" |
@@ -8929,7 +8743,6 @@ wget_download() {
       {
         set +o xtrace
       } 2>/dev/null
-      # EX_CONFIG
       return 78
     }
 
@@ -9068,7 +8881,6 @@ done' _ {} +
 
 yaml_prettier_r() {
   command -v -- prettier >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   find -- . \
     -path '*/.git' -prune -o \
@@ -9118,10 +8930,8 @@ done' _ {} +
 # YouTube downloader
 yt() {
   command -v -- yt-dlp >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   test "${#}" -gt 0 ||
-    # EX_USAGE
     return 64
   case "${1-}" in
   --video)
@@ -9147,7 +8957,6 @@ yt() {
 zshabbr() {
   command -v -- shfmt >/dev/null 2>&1 &&
     command -v -- abbr >/dev/null 2>&1 ||
-    # EX_UNAVAILABLE
     return 69
   set \
     -o noglob \
@@ -9160,7 +8969,6 @@ zshabbr() {
   elif test -s "${XDG_CONFIG_HOME-}"'/zsh/abbreviations'; then
     set -- "${XDG_CONFIG_HOME-}"'/zsh/abbreviations'
   else
-    # EX_NOINPUT
     return 66
   fi
   "${EDITOR:-vi}" -- "${1-}" &&
@@ -9199,7 +9007,6 @@ zshoptions_search() {
   # • searching by case is not helpful
   # • a prefix of `no` or `no_` must be ignored
   test "${#}" -eq 1 ||
-    # EX_USAGE
     return 64
   set -- "$(
     printf -- '%s\n' "${1-}" |
