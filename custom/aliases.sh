@@ -8754,9 +8754,9 @@ unixtime_set() {
         set -- "$((${1-} - 2000))"
     fi &&
     printf -- 'UNIX date to force a matching weekday:\n\n' >&2 &&
-    printf -- 'date \047%d%s\047\n' "${1-}" "$(LANG='C' LC_ALL='C' date -- '+%m%d%H%M.%S')" &&
+    LANG='C' LC_ALL='C' date -- '+date '\'''"${1-}"'%m%d%H%M.%S'\''' &&
     printf -- '# UNIX 5.0\n' >&2 &&
-    printf -- 'date \047%s%d\047\n' "$(LANG='C' LC_ALL='C' date -- '+%m%d%H%M')" "${1-}"
+    LANG='C' LC_ALL='C' date -- '+date '\''%m%d%H%M'"${1-}"''\'''
 }
 alias unixdate_set='unixtime_set'
 
