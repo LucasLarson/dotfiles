@@ -5543,6 +5543,8 @@ image_color_list() {
 
 image_get_pixel() {
   # https://github.com/cirosantilli/dotfiles/blob/60ca745cdc/home/.bashrc#L2829-L2836
+  command -v -- magick >/dev/null 2>&1 ||
+    return 69
   # $ image_get_pixel file.png 10 20
   # to obtain the color of the pixel at x=10, y=20
   magick -- "${1-}" -crop 1x1'+'"${2:-1}"'+'"${3:-1}" rgba:- |
