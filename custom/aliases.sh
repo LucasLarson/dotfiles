@@ -5845,7 +5845,16 @@ literoj() {
 # list --others
 lso() {
   git -c color.status=always -c core.quotePath=false ls-files --exclude-standard --others "${@}" |
-    awk -- '{print "./" $0}'
+    awk -- 'BEGIN {
+  found = 0
+}
+NF {
+  print "./" $0
+  found = 1
+}
+END {
+  exit ! found
+}'
 }
 
 ## M4A
