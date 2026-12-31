@@ -6328,14 +6328,19 @@ ocr_eo() {
 
 office_update() {
   # https://github.com/PAPAMICA/terminal/commit/a07e1d8477
-  find -- '/Library/Application Support/Microsoft' \
-    -path '/Library/Application Support/Microsoft/*.git' -prune -o \
-    -path '/Library/Application Support/Microsoft/*/node_modules' -prune -o \
-    -path '/Library/Application Support/Microsoft/*' \
-    -name 'msupdate' \
-    -type f \
-    -perm -700 \
-    -exec {} --list ';' 2>/dev/null
+  set -- "$(
+    find -- '/Library/Application Support/Microsoft' \
+      -path '/Library/Application Support/Microsoft/*.git' -prune -o \
+      -path '/Library/Application Support/Microsoft/*/node_modules' -prune -o \
+      -path '/Library/Application Support/Microsoft/*' \
+      -name 'msupdate' \
+      -type f \
+      -perm -700 \
+      -print 2>/dev/null
+  )" &&
+    command -v -- "${1-}" >/dev/null 2>&1 ||
+    return 69
+  "${1-}" --list
 }
 
 # open current directory if no argument is given
