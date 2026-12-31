@@ -5981,10 +5981,25 @@ dot() {
   git -c color.status=always -c core.quotePath=false status --untracked-files=no 2>/dev/null |
     sed -e '$ d'
 }
+dot_f() {
+  test -d "${HOME%/}"'/c/.f' &&
+    CDPATH='.' cd "${HOME%/}"'/c/.f' >/dev/null 2>&1 ||
+    return "${?:-1}"
+}
+dot_g() {
+  test -d "${HOME%/}"'/c/.g' &&
+    CDPATH='.' cd "${HOME%/}"'/c/.g' >/dev/null 2>&1 ||
+    return "${?:-1}"
+}
+dot_m() {
+  test -d "${HOME%/}"'/c/.m' &&
+    CDPATH='.' cd "${HOME%/}"'/c/.m' >/dev/null 2>&1 ||
+    return "${?:-1}"
+}
 alias \
-  .f='{ test -d "${HOME%/}"'\''/c/.f'\'' && CDPATH='\''.'\'' cd "${HOME%/}"'\''/c/.f'\'' >/dev/null 2>&1; } || return "${?:-1}"' \
-  .m='{ test -d "${HOME%/}"'\''/c/.m'\'' && CDPATH='\''.'\'' cd "${HOME%/}"'\''/c/.m'\'' >/dev/null 2>&1; } || return "${?:-1}"' \
-  .g='{ test -d "${_GITHUB:-${HOME%/}/c/.g}" && CDPATH='\''.'\'' cd "${_GITHUB:-${HOME%/}/c/.g}" >/dev/null 2>&1; } || return "${?:-1}"'
+  .f='dot_f' \
+  .g='dot_g' \
+  .m='dot_m'
 
 # Maestral
 ms() {
