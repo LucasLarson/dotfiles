@@ -7318,7 +7318,8 @@ rustfmt_r() {
   find -- . \
     '(' \
     -name '*.rs' -o \
-    -name '*.rs.in' \
+    -name '*.[Rr][Ss]' -o \
+    -name '*.[Rr][Ss].[Ii][Nn]' \
     ')' \
     -type f \
     -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 &&
