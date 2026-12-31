@@ -6337,10 +6337,10 @@ office_update() {
       -type f \
       -perm -700 \
       -print 2>/dev/null
-  )" &&
+  )" "${1:---list}" &&
     command -v -- "${1-}" >/dev/null 2>&1 ||
     return 69
-  "${1-}" --list
+  "${1-}" "${2-}"
 }
 
 # open current directory if no argument is given
