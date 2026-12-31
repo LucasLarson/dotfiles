@@ -7316,7 +7316,10 @@ rustfmt_r() {
     -o verbose \
     -o xtrace
   find -- . \
-    -name '*.rs' \
+    '(' \
+    -name '*.rs' -o \
+    -name '*.rs.in' \
+    ')' \
     -type f \
     -exec sh -x -c -- 'git ls-files --error-unmatch -- "${1-}" >/dev/null 2>&1 &&
   rustfmt --emit files --verbose -- "${1-}"
