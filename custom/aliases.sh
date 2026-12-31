@@ -6332,7 +6332,7 @@ office_update() {
     find -- '/Library/Application Support/Microsoft' \
       -path '/Library/Application Support/Microsoft/*.git' -prune -o \
       -path '/Library/Application Support/Microsoft/*/node_modules' -prune -o \
-      -path '/Library/Application Support/Microsoft/*' \
+      -path '/Library/Application Support/Microsoft/EdgeUpdater/apps' -prune -o \
       -name 'msupdate' \
       -type f \
       -perm -700 \
